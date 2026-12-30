@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>npsquared</title>
+<meta name="claude:search" content="A personal portfolio landing page for npsquared, a maker of small hardware devices, retro browser games and self-hosted servers. Visitors browse project cards for Heart Link, Talisman, Thinking Fox, pocket LCD games and RythmiCore, and follow links to play or read more. It looks like an old pocket handheld with a dot-matrix LCD screen, in olive LCD tones with a red heart accent.">
+<meta name="description" content="npsquared builds small, friendly things: connected devices, retro browser games and the home servers that run them.">
+<meta property="og:title" content="npsquared">
+<meta property="og:description" content="Connected devices, retro browser games and the home servers that run them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f3ee,#14160f);
+  --ink:light-dark(#1b1d16,#ecefe3);
+  --mute:light-dark(#585c4c,#a8ad98);
+  --card:light-dark(#ffffff,#1d2016);
+  --line:light-dark(#dcdccf,#2d3123);
+  --lcd:#b8c2a4;--lcd-hi:#c8d1b4;--dot:#1f2617;--off:rgba(31,38,23,.09);
+  --shell:light-dark(#2d3226,#262a1f);
+  --red:#e0162b;--red-ink:light-dark(#c3101f,#ff4d5c);
+  --hero:light-dark(#9fab8a,#232819);--hero-ink:light-dark(#141a0d,#e4ead6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.pix{font-family:Silkscreen,monospace}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--hero-ink);border-bottom:1px solid rgba(0,0,0,.12)}
+header .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.logo{font-family:Silkscreen,monospace;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo sup{font-size:12px}
+.logo i{width:12px;height:12px;background:var(--red);clip-path:polygon(50% 100%,0 40%,0 15%,20% 0,50% 18%,80% 0,100% 15%,100% 40%)}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{background:rgba(0,0,0,.1)}
+@media(max-width:560px){nav a.opt{display:none}}
+
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);padding:clamp(40px,7vw,88px) 0 clamp(56px,8vw,100px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:18px;max-width:34em;margin-top:20px;opacity:.88}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor}
+.btn.solid{background:var(--hero-ink);color:var(--hero);border-color:var(--hero-ink)}
+.btn:focus-visible,nav a:focus-visible,.card a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;font-size:14px}
+.tags span{padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.1)}
+
+/* handheld */
+.device{background:var(--shell);border-radius:28px 28px 64px 28px;padding:26px 26px 30px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.08);color:#cfd5c2;max-width:540px;justify-self:center;width:100%}
+.bezel{background:#151810;border-radius:14px;padding:14px}
+.bezel .top{display:flex;justify-content:space-between;font:11px Silkscreen,monospace;color:#8b927b;margin-bottom:8px}
+.bezel .top b{color:var(--red);font-weight:400}
+.screen{background:linear-gradient(160deg,var(--lcd-hi),var(--lcd));border-radius:6px;padding:10px;box-shadow:inset 0 3px 8px rgba(0,0,0,.35)}
+.screen canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.pad{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.dpad{width:84px;height:84px;position:relative}
+.dpad::before,.dpad::after{content:"";position:absolute;background:#171a12;border-radius:6px}
+.dpad::before{left:28px;top:0;width:28px;height:84px}.dpad::after{top:28px;left:0;width:84px;height:28px}
+.ab{display:flex;gap:14px}.ab i{width:44px;height:44px;border-radius:50%;background:var(--red);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.ab i:first-child{margin-top:18px;background:#b5111f}
+.brand{font:12px Silkscreen,monospace;text-align:center;color:#7d846e;margin-top:14px}
+
+/* sections */
+section{padding:clamp(56px,8vw,104px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.head p{color:var(--mute);max-width:36em;font-size:17px}
+.feat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{aspect-ratio:16/8;display:grid;place-items:center;overflow:hidden}
+.card .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .body p{color:var(--mute)}
+.card .meta{font-size:13px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap}
+.card .meta span{border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.links a{font-weight:600;text-decoration:none;color:var(--red-ink);min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{text-decoration:underline}
+.big{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.big .art{aspect-ratio:auto;height:100%;background:#000;padding:20px}
+.big .art img{width:100%;height:auto;border-radius:6px}
+.big h3{font-size:30px}
+.half{grid-column:span 6}
+@media(max-width:860px){.big{grid-template-columns:minmax(0,1fr)}.half{grid-column:span 12}}
+.art.talisman{background:#1c2230}
+.art.fox{background:#2f6b3a}
+
+/* games band */
+.games{background:var(--shell);color:#e4ead6}
+.games .head p{color:#b4bba3}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.game{background:#1a1d14;border-radius:18px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:12px;border:1px solid #3a4030;transition:transform .2s}
+.game:hover{transform:translateY(-3px)}
+.game:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.game .screen{padding:8px}
+.game b{font-family:Archivo,sans-serif;font-size:19px}
+.game small{color:#a9b096;font-size:14px;line-height:1.45}
+.soon{margin-top:28px;font-size:15px;color:#b4bba3}
+.soon a{color:#e4ead6;font-weight:600}
+
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.lab .lead{color:var(--mute);font-size:17px;margin-top:16px}
+.stack-list{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.row .led{width:12px;height:12px;border-radius:50%;background:#2bb24c;box-shadow:0 0 0 4px rgba(43,178,76,.18)}
+.row .led.plan{background:#c9a227;box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+.row b{display:block;font-weight:600}
+.row span{color:var(--mute);font-size:14px}
+
+footer{background:var(--hero);color:var(--hero-ink);padding:44px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{font-weight:600}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.game{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="npsquared home"><i></i>np<sup>2</sup></a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#games">Games</a>
+      <a class="opt" href="#lab">Homelab</a>
+      <a href="https://github.com/npsquared">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Small, friendly things that blink, beep and talk to each other.</h1>
+        <p class="lead">I'm npsquared. I build connected gadgets on ESP32 boards, retro games you can play in a browser, and the home servers that keep it all running.</p>
+        <div class="btns">
+          <a class="btn solid" href="#projects">See the projects</a>
+          <a class="btn" href="#games">Play a game</a>
+        </div>
+        <div class="tags"><span>ESP32 and Arduino</span><span>MQTT</span><span>HTML5 games</span><span>.NET</span><span>Self-hosting</span></div>
+      </div>
+      <div class="device" aria-hidden="true">
+        <div class="bezel">
+          <div class="top"><span>dot matrix with stereo sound</span><b>&#9679; power</b></div>
+          <div class="screen"><canvas id="hero" width="320" height="200"></canvas></div>
+        </div>
+        <div class="pad"><div class="dpad"></div><div class="ab"><i></i><i></i></div></div>
+        <div class="brand">NP SQUARED &middot; 9999 IN 1</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="head">
+        <h2>Projects</h2>
+        <p>Things I've designed, soldered, coded and given to people. Most of them are open source.</p>
+      </div>
+      <div class="feat">
+        <article class="card big">
+          <div class="art"><img src="assets/heart-link.webp" width="1200" height="493" alt="Three Heart Link screens: a red heart waiting to be tapped, a pink heart with floating hearts saying all 2 got it, and an XoXo message from Sam"></div>
+          <div class="body">
+            <div class="meta"><span>Hardware</span><span>ESP32-S3</span><span>MQTT</span></div>
+            <h3>Heart Link</h3>
+            <p>A "thinking of you" messenger for tiny touchscreen devices. Tap the heart on one, and every other device in its group beats, shows your name and plays a little music-box chime, wherever in the world it is.</p>
+            <p>Runs on a 1.8" AMOLED ESP32-S3 board and my own encrypted MQTT broker. Groups are private, and devices can be gifted with a printed invite code and a QR setup screen.</p>
+            <div class="links"><a href="https://github.com/npsquared/heart-link-esp32">Read the code</a></div>
+          </div>
+        </article>
+        <article class="card half">
+          <div class="art talisman"><svg viewBox="0 0 320 160" width="100%" height="100%" role="img" aria-label="A small USB password stick with a glowing lock icon">
+            <rect x="74" y="58" width="168" height="46" rx="14" fill="#e9ecf2"/>
+            <rect x="242" y="68" width="34" height="26" rx="3" fill="#a8b0bf"/>
+            <rect x="252" y="74" width="6" height="5" fill="#6f7788"/><rect x="262" y="74" width="6" height="5" fill="#6f7788"/>
+            <rect x="92" y="68" width="62" height="26" rx="6" fill="#1c2230"/>
+            <rect x="110" y="79" width="26" height="12" rx="2" fill="#7fe0a8"/>
+            <path d="M115 79v-4a8 8 0 0 1 16 0v4" stroke="#7fe0a8" stroke-width="3" fill="none"/>
+            <circle cx="214" cy="81" r="6" fill="#e0162b"/>
+            <path d="M40 132h240" stroke="#2c3446" stroke-width="2" stroke-dasharray="4 8"/>
+          </svg></div>
+          <div class="body">
+            <div class="meta"><span>Hardware</span><span>Web app</span><span>Security</span></div>
+            <h3>Talisman</h3>
+            <p>A hardware password manager on a stick. The web app talks to it over USB or Bluetooth through an end-to-end encrypted link, makes no network requests, and your logins never leave the stick.</p>
+            <div class="links"><a href="https://talisman.npsquared.online">Open the web app</a><a href="https://github.com/npsquared/talisman-web">Source</a></div>
+          </div>
+        </article>
+        <article class="card half">
+          <div class="art fox"><canvas id="fox" width="320" height="160" aria-label="A pixel fox standing on a log bridge over a river"></canvas></div>
+          <div class="body">
+            <div class="meta"><span>Game</span><span>Kids, 5 and up</span><span>Pixel art</span></div>
+            <h3>Thinking Fox</h3>
+            <p>A cosy pixel art adventure that teaches adding. Fip the fox mends river bridges with number logs so three lost friends can find their way back to camp, across seven levels that adapt to the child.</p>
+            <div class="links"><a href="https://npsquared.github.io/thinking-fox/">Play it</a><a href="https://github.com/npsquared/thinking-fox">Source</a></div>
+          </div>
+        </article>
+        <article class="card half">
+          <div class="art" style="background:#20252e"><svg viewBox="0 0 320 160" width="100%" height="100%" role="img" aria-label="Music equaliser bars">
+            <g fill="#e0162b" id="eq"></g>
+            <circle cx="160" cy="80" r="0" fill="none"/>
+          </svg></div>
+          <div class="body">
+            <div class="meta"><span>Desktop app</span><span>.NET 8</span><span>Avalonia</span></div>
+            <h3>RythmiCore</h3>
+            <p>A cross-platform music player, downloader and tag editor. Library scanning, mass shuffle, playlists, album art and star ratings, all portable next to the executable.</p>
+            <div class="links"><a href="https://github.com/npsquared/RythmiCore">Read the code</a></div>
+          </div>
+        </article>
+        <article class="card half">
+          <div class="art" style="background:#2d3226"><canvas id="hub" width="320" height="160" aria-label="Devices sending messages to a central server"></canvas></div>
+          <div class="body">
+            <div class="meta"><span>Self-hosted</span><span>Docker</span><span>MQTT</span></div>
+            <h3>Homelab</h3>
+            <p>The home servers behind the devices: a TLS MQTT broker that keeps statuses and messages for sleeping gadgets, a media server, and a growing set of dashboards on this domain.</p>
+            <div class="links"><a href="#lab">What's running</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="games" id="games">
+    <div class="wrap">
+      <div class="head">
+        <h2>Pocket LCD games</h2>
+        <p>Remakes of the feel of old dot-matrix handhelds, each one a single HTML file with square-wave beeps. They work with touch, keys or a mouse, and fit a phone held upright.</p>
+      </div>
+      <div class="grid4" id="gamelist"></div>
+      <p class="soon">All of them live in the arcade at <a href="https://games.npsquared.online">games.npsquared.online</a>, with more builds for friends on the way.</p>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="wrap lab">
+      <div>
+        <h2>Running on my own hardware</h2>
+        <p class="lead">Most of what powers these projects lives on a small server at home. Devices connect over TLS from anywhere, retained messages survive restarts, and sleeping gadgets pick up what they missed when they wake.</p>
+      </div>
+      <div class="stack-list" id="stack"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>np<sup>2</sup></a>
+    <span>Built by hand. Find everything on <a href="https://github.com/npsquared">GitHub</a>.</span>
+    <span>&copy; <span id="yr">2026</span> npsquared</span>
+  </div>
+</footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const games = [
+  {name:'Pocket Snake', url:'https://games.npsquared.online/snake/', text:'Nine speeds, five mazes, bonus critters and a top-10 table.', anim:'snake'},
+  {name:'Brick Game 9999', url:'https://games.npsquared.online/bricks/', text:'Falling bricks on a 10 by 20 grid, with the coffee-cup pause.', anim:'bricks'},
+  {name:"Noomi's Tic Tac Toe", url:'https://games.npsquared.online/tictactoe/', text:'Three CPU levels. Hard never loses, so aim for a draw.', anim:'xo'},
+  {name:'Dot Rally', url:'https://games.npsquared.online/rally/', text:'Two paddles, one ball, and a rally that speeds up every hit.', anim:'rally'}
+];
+document.getElementById('gamelist').innerHTML = games.map((g,i)=>
+  `<a class="game" href="${g.url}"><div class="screen"><canvas data-anim="${g.anim}" width="200" height="120" aria-hidden="true"></canvas></div><b>${g.name}</b><small>${g.text}</small></a>`).join('');
+
+const stack = [
+  ['Heart Link broker','Mosquitto over TLS, with per-device logins',1],
+  ['Media server','Movies and music for the household',1],
+  ['Talisman web app','talisman.npsquared.online',1],
+  ['Device dashboard','Live Heart Link and Sticky statuses over MQTT',0],
+  ['Games arcade','games.npsquared.online',1]
+];
+document.getElementById('stack').innerHTML = stack.map(([b,s,on])=>
+  `<div class="row"><i class="led ${on?'':'plan'}" title="${on?'Running':'Coming soon'}"></i><div><b>${b}${on?'':' <span>(coming soon)</span>'}</b><span>${s}</span></div></div>`).join('');
+
+/* dot-matrix LCD renderer */
+function lcd(cv, cols, rows){
+  const ctx = cv.getContext('2d');
+  const cw = cv.width/cols, ch = cv.height/rows;
+  return lit => {
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
+      ctx.fillStyle = lit.has(x+','+y) ? '#1f2617' : 'rgba(31,38,23,.09)';
+      ctx.fillRect(x*cw+1, y*ch+1, cw-2, ch-2);
+    }
+  };
+}
+const font = { // 3x5 glyphs
+  N:['101','111','111','111','101'], P:['110','101','110','100','100'], '2':['111','001','111','100','111'],
+  H:['101','101','111','101','101'], I:['111','010','010','010','111'], '!':['010','010','010','000','010']
+};
+function text(set, str, ox, oy, s=1){
+  let x=ox;
+  for(const c of str){ const g=font[c]; if(g) g.forEach((r,y)=>[...r].forEach((v,dx)=>{ if(v==='1') for(let a=0;a<s;a++)for(let b=0;b<s;b++) set.add((x+dx*s+a)+','+(oy+y*s+b)); })); x += 4*s; }
+}
+const heart = ['0110110','1111111','1111111','0111110','0011100','0001000'];
+
+/* hero: NP2 logo, then a heart that beats */
+const heroDraw = lcd(document.getElementById('hero'), 40, 25);
+function heroFrame(t){
+  const s = new Set(), phase = Math.floor(t/2600)%2;
+  if(phase===0){
+    text(s,'NP',6,5,3); text(s,'2',30,2,1);
+    const n = Math.floor(t/90)%40; for(let x=0;x<40;x++) if((x+n)%8<4) s.add(x+',23');
+  } else {
+    const beat = (Math.floor(t/350)%3===0) ? 3 : 2;
+    const w = 7*beat, ox = Math.round(20-w/2), oy = Math.round(12-3*beat);
+    heart.forEach((r,y)=>[...r].forEach((v,x)=>{ if(v==='1') for(let a=0;a<beat;a++)for(let b=0;b<beat;b++) s.add((ox+x*beat+a)+','+(oy+y*beat+b)); }));
+  }
+  heroDraw(s);
+}
+
+/* game previews */
+const anims = {
+  snake(t){ const s=new Set(), path=[]; for(let x=1;x<19;x++)path.push([x,1]); for(let y=2;y<11;y++)path.push([18,y]); for(let x=17;x>0;x--)path.push([x,10]); for(let y=9;y>1;y--)path.push([1,y]);
+    const h=Math.floor(t/120)%path.length; for(let i=0;i<9;i++){const p=path[(h-i+path.length)%path.length]; s.add(p.join(','));} s.add('10,5'); s.add('9,6'); s.add('11,6'); return s; },
+  bricks(t){ const s=new Set(); for(let x=0;x<20;x++){ if(x!==13) s.add(x+',11'); if(x%5!==2) s.add(x+',10'); }
+    const y=Math.floor(t/200)%10; [[0,0],[1,0],[2,0],[1,1]].forEach(([a,b])=>s.add((8+a)+','+(y+b-1))); return s; },
+  xo(t){ const s=new Set(); for(let i=0;i<12;i++){ s.add('7,'+i); s.add('12,'+i); } for(let i=1;i<19;i++){ s.add(i+',4'); s.add(i+',8'); }
+    const marks=[[0,0,'x'],[1,1,'o'],[2,0,'x'],[1,0,'o'],[1,2,'x'],[0,2,'o'],[2,2,'x']], n=Math.floor(t/600)%(marks.length+2);
+    marks.slice(0,n).forEach(([c,r,m])=>{ const cx=[3,9,15][c], cy=[1,5,9][r]; if(m==='x'){[[0,0],[2,0],[1,1],[0,2],[2,2]].forEach(([a,b])=>s.add((cx+a)+','+(cy+b)));} else {[[1,0],[0,1],[2,1],[1,2]].forEach(([a,b])=>s.add((cx+a)+','+(cy+b)));} }); return s; },
+  rally(t){ const s=new Set(), k=t/90, bx=Math.round(2+Math.abs((k%32)-16)), by=Math.round(1+Math.abs(((k*0.7)%20)-10));
+    for(let i=-1;i<2;i++){ s.add('1,'+Math.min(10,Math.max(1,by+i))); s.add('18,'+Math.min(10,Math.max(1,Math.round(11-by)+i))); }
+    s.add(Math.min(17,bx)+','+by); for(let y=0;y<12;y+=2) s.add('10,'+y); return s; }
+};
+const previews = [...document.querySelectorAll('canvas[data-anim]')].map(cv=>({draw:lcd(cv,20,12), f:anims[cv.dataset.anim]}));
+
+/* Thinking Fox scene */
+function fox(){
+  const cv=document.getElementById('fox'), c=cv.getContext('2d'), p=8;
+  c.fillStyle='#3f8a48'; c.fillRect(0,0,320,160);
+  c.fillStyle='#2f74b8'; c.fillRect(120,0,80,160);
+  c.fillStyle='#5aa3e0'; for(let y=8;y<160;y+=32){c.fillRect(132,y,16,4);c.fillRect(168,y+16,20,4);}
+  const logs=[[112,72,96]]; c.fillStyle='#9b6232'; logs.forEach(([x,y,w])=>c.fillRect(x,y,w,16)); c.fillStyle='#c48649'; c.fillRect(112,72,96,4);
+  c.fillStyle='#fff'; c.font='12px Silkscreen, monospace'; c.fillText('3',132,86); c.fillText('+',156,86); c.fillText('5',180,86);
+  const f=['00100100','01111110','11111111','11011011','01111110','00111100','01111110','11000011'];
+  f.forEach((r,y)=>[...r].forEach((v,x)=>{ if(v==='1'){ c.fillStyle=(y===3&&(x===2||x===5))?'#1b1d16':(y>=5&&x>2&&x<5)?'#fff4e6':'#ee7a1f'; c.fillRect(60+x*p/2*1.5,64+y*p/2*1.5,6,6);} }));
+  c.fillStyle='#2a5f30'; [[20,20],[250,30],[270,110],[30,120],[90,20],[230,130]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,16,0,7);c.fill();});
+  c.fillStyle='#e0162b'; [[248,24],[30,114]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,3,0,7);c.fill();});
+}
+fox();
+
+/* homelab hub */
+const hub = document.getElementById('hub'), hc = hub.getContext('2d');
+const nodes=[[50,40],[50,120],[270,40],[270,120],[160,140]];
+function hubFrame(t){
+  hc.clearRect(0,0,320,160);
+  hc.strokeStyle='rgba(228,234,214,.25)'; hc.lineWidth=2;
+  nodes.forEach(([x,y])=>{hc.beginPath();hc.moveTo(x,y);hc.lineTo(160,70);hc.stroke();});
+  nodes.forEach(([x,y],i)=>{ const k=((t/1400)+i*0.23)%1, px=x+(160-x)*k, py=y+(70-y)*k; hc.fillStyle='#e0162b'; hc.beginPath(); hc.arc(px,py,4,0,7); hc.fill();
+    hc.fillStyle='#b8c2a4'; hc.fillRect(x-12,y-9,24,18); hc.fillStyle='#1f2617'; hc.fillRect(x-8,y-5,16,10); });
+  hc.fillStyle='#e4ead6'; hc.fillRect(136,48,48,44); hc.fillStyle='#2d3226';
+  for(let i=0;i<3;i++){ hc.fillRect(142,54+i*12,36,8); hc.fillStyle=i%2?'#2d3226':'#2d3226'; }
+  hc.fillStyle='#2bb24c'; for(let i=0;i<3;i++){ hc.fillRect(172,56+i*12,4,4); }
+}
+
+/* RythmiCore equaliser */
+const eq=document.getElementById('eq');
+eq.innerHTML=Array.from({length:16},(_,i)=>`<rect x="${40+i*15}" width="10" rx="2"/>`).join('');
+const bars=[...eq.children];
+function eqFrame(t){ bars.forEach((b,i)=>{ const h=20+50*Math.abs(Math.sin(t/400+i*0.7))*Math.abs(Math.cos(t/900+i*0.3)); b.setAttribute('y',120-h); b.setAttribute('height',h); b.setAttribute('opacity',0.55+h/140); }); }
+
+function frame(t){ heroFrame(t); previews.forEach(p=>p.draw(p.f(t))); hubFrame(t); eqFrame(t); if(!reduce) requestAnimationFrame(frame); }
+if(reduce){ frame(3000); } else requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

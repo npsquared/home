@@ -1,0 +1,26 @@
+# npsquared.online
+
+Portfolio landing page for npsquared. Static files, no build step:
+
+- `index.html`: the whole page (styles and scripts inline)
+- `assets/heart-link.webp`: Heart Link screenshot (cropped from heart-link-esp32's preview.png)
+- `CNAME`: custom domain for GitHub Pages
+
+Open `index.html` in a browser to preview.
+
+## Editing projects
+
+Featured projects are the `<article class="card">` blocks in `index.html`.
+The game cards and the homelab list are the `games` and `stack` arrays in the script at the bottom.
+
+## Hosting on GitHub Pages (with DNS at Cloudflare)
+
+1. Push these files to the root of a public repo's `main` branch.
+2. Repo **Settings > Pages**: Source "Deploy from a branch", `main`, `/ (root)`. Custom domain: `npsquared.online`.
+3. In Cloudflare **DNS > Records** for npsquared.online, add, with the proxy **off** (grey cloud, "DNS only"):
+   - `A  @  185.199.108.153`
+   - `A  @  185.199.109.153`
+   - `A  @  185.199.110.153`
+   - `A  @  185.199.111.153`
+   - `CNAME  www  npsquared.github.io`
+4. Once GitHub's DNS check passes and the certificate is issued, tick **Enforce HTTPS**.
