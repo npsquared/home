@@ -5,6 +5,7 @@ Portfolio landing page for npsquared. Static files, no build step:
 - `index.html`: the whole page (styles and scripts inline)
 - `assets/heart-link.webp`: Heart Link screenshot (cropped from heart-link-esp32's preview.png)
 - `CNAME`: custom domain for GitHub Pages
+- `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: the tab and home-screen icons (a red pixel heart on the LCD). They're drawn by `tools/make-icons.py`; to change them, edit the art in that script and run `python3 tools/make-icons.py home .` (needs Pillow).
 
 Open `index.html` in a browser to preview.
 
