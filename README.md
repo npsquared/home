@@ -24,3 +24,11 @@ The game cards and the homelab list are the `games` and `stack` arrays in the sc
    - `A  @  185.199.111.153`
    - `CNAME  www  npsquared.github.io`
 4. Once GitHub's DNS check passes and the certificate is issued, tick **Enforce HTTPS**.
+
+## Visit counts
+
+`index.html` loads GoatCounter (cookie-free, no consent banner needed) just
+before `</head>`. All npsquared.online sites report to one dashboard at
+https://npsquared.goatcounter.com, with the host at the start of each path
+(for example `npsquared.online/`). The snippet is the same one the games hub
+uses, in Games9999's `scripts/goatcounter.html`; keep the two in step.
