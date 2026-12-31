@@ -31,4 +31,9 @@ The game cards and the homelab list are the `games` and `stack` arrays in the sc
 before `</head>`. All npsquared.online sites report to one dashboard at
 https://npsquared.goatcounter.com, with the host at the start of each path
 (for example `npsquared.online/`). The snippet is the same one the games hub
-uses, in Games9999's `scripts/goatcounter.html`; keep the two in step.
+uses, in Games9999's `scripts/analytics.html`; keep the two in step.
+
+It also loads the Cloudflare Web Analytics beacon (also cookie-free). In
+Cloudflare, see **Web Analytics** > npsquared.online. That site is set to
+"Enable with JS Snippet installation", so Cloudflare never injects its script
+into the proxied admin. and heart. pages.
