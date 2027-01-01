@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>npsquared</title>
-<meta name="claude:search" content="A personal portfolio landing page for npsquared, a maker of privacy-first, self-hosted, local-first and bootstrapped products: small hardware devices, browser games and self-hosted servers. A "How I build" strip explains those four ideas. Visitors browse project cards for Heart Link, Talisman, Thinking Fox, pocket LCD games and RythmiCore, read a featured section on Thinking Fox (a free early-math school adventure for ages 4 to 7, with screenshots and a parents' guide), and follow links to play or read more. It looks like an old pocket handheld with a dot-matrix LCD screen, in olive LCD tones with a red heart accent.">
+<meta name="claude:search" content="A personal portfolio landing page for npsquared, a maker of privacy-first, self-hosted, local-first and bootstrapped products: small hardware devices, browser games and self-hosted servers. A "How I build" strip explains those four ideas. Visitors browse project cards for Heart Link, Talisman, Thinking Fox, pocket LCD games and RythmiCore, read a featured section on Thinking Fox (a free early-math school adventure for ages 4 to 7, with screenshots and a parents' guide), and follow links to play or read more. It looks like an old pocket handheld with a dot-matrix LCD screen, in royal blue tones with a pale blue LCD and a red heart accent.">
 <meta name="description" content="npsquared builds privacy-first, self-hosted, local-first products, the bootstrapped way: connected devices, browser games with no sign-up, and the home servers that run them.">
 <meta property="og:title" content="npsquared">
 <meta property="og:description" content="Privacy-first, self-hosted, local-first products, built the bootstrapped way.">
@@ -17,15 +17,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#f4f3ee,#14160f);
-  --ink:light-dark(#1b1d16,#ecefe3);
-  --mute:light-dark(#585c4c,#a8ad98);
-  --card:light-dark(#ffffff,#1d2016);
-  --line:light-dark(#dcdccf,#2d3123);
-  --lcd:#b8c2a4;--lcd-hi:#c8d1b4;--dot:#1f2617;--off:rgba(31,38,23,.09);
-  --shell:light-dark(#2d3226,#262a1f);
-  --red:#e0162b;--red-ink:light-dark(#c3101f,#ff4d5c);
-  --hero:light-dark(#9fab8a,#232819);--hero-ink:light-dark(#141a0d,#e4ead6)}
+  --bg:light-dark(#f2f5fd,#080e2b);
+  --ink:light-dark(#0e1838,#e9eeff);
+  --mute:light-dark(#4a5578,#a6b2da);
+  --card:light-dark(#ffffff,#101a45);
+  --line:light-dark(#d6ddf3,#22306a);
+  --lcd:#a9bdf3;--lcd-hi:#c3d2fa;--dot:#0a1757;--off:rgba(10,23,87,.09);
+  --shell:light-dark(#122170,#16298a);
+  --royal:#2b50d8;--royal-ink:light-dark(#2346c8,#8ea8ff);--gold:#f5c542;
+  --red:#e0162b;
+  --hero:light-dark(#2448cc,#0c1747);--hero-ink:light-dark(#ffffff,#e6ecff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -40,14 +41,14 @@ p{margin:0}
 .pix{font-family:Silkscreen,monospace}
 
 /* nav */
-header{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--hero-ink);border-bottom:1px solid rgba(0,0,0,.12)}
+header{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--hero-ink);border-bottom:1px solid rgba(255,255,255,.14)}
 header .wrap{display:flex;align-items:center;gap:20px;height:60px}
 .logo{font-family:Silkscreen,monospace;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
 .logo sup{font-size:12px}
 .logo i{width:12px;height:12px;background:var(--red);clip-path:polygon(50% 100%,0 40%,0 15%,20% 0,50% 18%,80% 0,100% 15%,100% 40%)}
 nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
-nav a:hover,nav a:focus-visible{background:rgba(0,0,0,.1)}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14)}
 @media(max-width:560px){nav a.opt{display:none}}
 
 /* hero */
@@ -58,24 +59,25 @@ nav a:hover,nav a:focus-visible{background:rgba(0,0,0,.1)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor}
 .btn.solid{background:var(--hero-ink);color:var(--hero);border-color:var(--hero-ink)}
-.btn:focus-visible,nav a:focus-visible,.card a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card a:focus-visible{outline:3px solid var(--royal);outline-offset:3px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;font-size:14px}
-.tags span{padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.1)}
+.tags span{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14)}
 
 /* handheld */
-.device{background:var(--shell);border-radius:28px 28px 64px 28px;padding:26px 26px 30px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.08);color:#cfd5c2;max-width:540px;justify-self:center;width:100%}
-.bezel{background:#151810;border-radius:14px;padding:14px}
-.bezel .top{display:flex;justify-content:space-between;font:11px Silkscreen,monospace;color:#8b927b;margin-bottom:8px}
+.device{background:var(--shell);border-radius:28px 28px 64px 28px;padding:26px 26px 30px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12);color:#c9d3f5;max-width:540px;justify-self:center;width:100%}
+.bezel{background:#070d30;border-radius:14px;padding:14px}
+.bezel .top{display:flex;justify-content:space-between;font:11px Silkscreen,monospace;color:#8593c8;margin-bottom:8px}
 .bezel .top b{color:var(--red);font-weight:400}
 .screen{background:linear-gradient(160deg,var(--lcd-hi),var(--lcd));border-radius:6px;padding:10px;box-shadow:inset 0 3px 8px rgba(0,0,0,.35)}
 .screen canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
 .pad{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
 .dpad{width:84px;height:84px;position:relative}
-.dpad::before,.dpad::after{content:"";position:absolute;background:#171a12;border-radius:6px}
+.dpad::before,.dpad::after{content:"";position:absolute;background:#070c2a;border-radius:6px}
 .dpad::before{left:28px;top:0;width:28px;height:84px}.dpad::after{top:28px;left:0;width:84px;height:28px}
 .ab{display:flex;gap:14px}.ab i{width:44px;height:44px;border-radius:50%;background:var(--red);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
 .ab i:first-child{margin-top:18px;background:#b5111f}
-.brand{font:12px Silkscreen,monospace;text-align:center;color:#7d846e;margin-top:14px}
+.brand{font:12px Silkscreen,monospace;text-align:center;color:#8593c8;margin-top:14px}
 
 /* sections */
 section{padding:clamp(56px,8vw,104px) 0}
@@ -89,7 +91,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .card .meta{font-size:13px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap}
 .card .meta span{border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-.links a{font-weight:600;text-decoration:none;color:var(--red-ink);min-height:44px;display:inline-flex;align-items:center}
+.links a{font-weight:600;text-decoration:none;color:var(--royal-ink);min-height:44px;display:inline-flex;align-items:center}
 .links a:hover{text-decoration:underline}
 .big{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .big .art{aspect-ratio:auto;height:100%;background:#000;padding:20px}
@@ -163,23 +165,23 @@ section{padding:clamp(56px,8vw,104px) 0}
 /* how I build */
 .ways{background:var(--card);border-bottom:1px solid var(--line);padding:clamp(48px,7vw,88px) 0}
 .ways-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
-.way{border-top:3px solid var(--red);padding-top:18px}
-.way b{display:block;color:var(--red-ink);font-weight:400;font-size:14px;margin-bottom:10px}
+.way{border-top:3px solid var(--royal);padding-top:18px}
+.way b{display:block;color:var(--royal-ink);font-weight:400;font-size:14px;margin-bottom:10px}
 .way h3{font-size:22px}
 .way p{color:var(--mute);margin-top:10px}
 
 /* games band */
-.games{background:var(--shell);color:#e4ead6}
-.games .head p{color:#b4bba3}
+.games{background:var(--shell);color:#e9eeff}
+.games .head p{color:#b6c2ee}
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
-.game{background:#1a1d14;border-radius:18px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:12px;border:1px solid #3a4030;transition:transform .2s}
+.game{background:#0a1550;border-radius:18px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:12px;border:1px solid #2c3f98;transition:transform .2s}
 .game:hover{transform:translateY(-3px)}
-.game:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.game:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .game .screen{padding:8px}
 .game b{font-family:Archivo,sans-serif;font-size:19px}
-.game small{color:#a9b096;font-size:14px;line-height:1.45}
-.soon{margin-top:28px;font-size:15px;color:#b4bba3}
-.soon a{color:#e4ead6;font-weight:600}
+.game small{color:#aebbe9;font-size:14px;line-height:1.45}
+.soon{margin-top:28px;font-size:15px;color:#b6c2ee}
+.soon a{color:#e9eeff;font-weight:600}
 
 /* lab */
 .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -304,7 +306,7 @@ footer a{font-weight:600}
           </div>
         </article>
         <article class="card half">
-          <div class="art" style="background:#20252e"><svg viewBox="0 0 320 160" width="100%" height="100%" role="img" aria-label="Music equaliser bars">
+          <div class="art" style="background:#0f1a48"><svg viewBox="0 0 320 160" width="100%" height="100%" role="img" aria-label="Music equaliser bars">
             <g fill="#e0162b" id="eq"></g>
             <circle cx="160" cy="80" r="0" fill="none"/>
           </svg></div>
@@ -316,7 +318,7 @@ footer a{font-weight:600}
           </div>
         </article>
         <article class="card half">
-          <div class="art" style="background:#2d3226"><canvas id="hub" width="320" height="160" aria-label="Devices sending messages to a central server"></canvas></div>
+          <div class="art" style="background:#122170"><canvas id="hub" width="320" height="160" aria-label="Devices sending messages to a central server"></canvas></div>
           <div class="body">
             <div class="meta"><span>Self-hosted</span><span>Docker</span><span>MQTT</span></div>
             <h3>Homelab</h3>
@@ -490,7 +492,7 @@ function lcd(cv, cols, rows){
   return lit => {
     ctx.clearRect(0,0,cv.width,cv.height);
     for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
-      ctx.fillStyle = lit.has(x+','+y) ? '#1f2617' : 'rgba(31,38,23,.09)';
+      ctx.fillStyle = lit.has(x+','+y) ? '#0a1757' : 'rgba(10,23,87,.09)';
       ctx.fillRect(x*cw+1, y*ch+1, cw-2, ch-2);
     }
   };
@@ -547,12 +549,12 @@ const hub = document.getElementById('hub'), hc = hub.getContext('2d');
 const nodes=[[50,40],[50,120],[270,40],[270,120],[160,140]];
 function hubFrame(t){
   hc.clearRect(0,0,320,160);
-  hc.strokeStyle='rgba(228,234,214,.25)'; hc.lineWidth=2;
+  hc.strokeStyle='rgba(230,236,255,.28)'; hc.lineWidth=2;
   nodes.forEach(([x,y])=>{hc.beginPath();hc.moveTo(x,y);hc.lineTo(160,70);hc.stroke();});
   nodes.forEach(([x,y],i)=>{ const k=((t/1400)+i*0.23)%1, px=x+(160-x)*k, py=y+(70-y)*k; hc.fillStyle='#e0162b'; hc.beginPath(); hc.arc(px,py,4,0,7); hc.fill();
-    hc.fillStyle='#b8c2a4'; hc.fillRect(x-12,y-9,24,18); hc.fillStyle='#1f2617'; hc.fillRect(x-8,y-5,16,10); });
-  hc.fillStyle='#e4ead6'; hc.fillRect(136,48,48,44); hc.fillStyle='#2d3226';
-  for(let i=0;i<3;i++){ hc.fillRect(142,54+i*12,36,8); hc.fillStyle=i%2?'#2d3226':'#2d3226'; }
+    hc.fillStyle='#a9bdf3'; hc.fillRect(x-12,y-9,24,18); hc.fillStyle='#0a1757'; hc.fillRect(x-8,y-5,16,10); });
+  hc.fillStyle='#e6ecff'; hc.fillRect(136,48,48,44); hc.fillStyle='#122170';
+  for(let i=0;i<3;i++){ hc.fillRect(142,54+i*12,36,8); hc.fillStyle='#122170'; }
   hc.fillStyle='#2bb24c'; for(let i=0;i<3;i++){ hc.fillRect(172,56+i*12,4,4); }
 }
 
