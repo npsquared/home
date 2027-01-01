@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>npsquared</title>
-<meta name="claude:search" content="A personal portfolio landing page for npsquared, a maker of small hardware devices, retro browser games and self-hosted servers. Visitors browse project cards for Heart Link, Talisman, Thinking Fox, pocket LCD games and RythmiCore, read a featured section on Thinking Fox (a free early-math school adventure for ages 4 to 7, with screenshots and a parents' guide), and follow links to play or read more. It looks like an old pocket handheld with a dot-matrix LCD screen, in olive LCD tones with a red heart accent.">
-<meta name="description" content="npsquared builds small, friendly things: connected devices, retro browser games and the home servers that run them.">
+<meta name="claude:search" content="A personal portfolio landing page for npsquared, a maker of privacy-first, self-hosted, local-first and bootstrapped products: small hardware devices, browser games and self-hosted servers. A "How I build" strip explains those four ideas. Visitors browse project cards for Heart Link, Talisman, Thinking Fox, pocket LCD games and RythmiCore, read a featured section on Thinking Fox (a free early-math school adventure for ages 4 to 7, with screenshots and a parents' guide), and follow links to play or read more. It looks like an old pocket handheld with a dot-matrix LCD screen, in olive LCD tones with a red heart accent.">
+<meta name="description" content="npsquared builds privacy-first, self-hosted, local-first products, the bootstrapped way: connected devices, browser games with no sign-up, and the home servers that run them.">
 <meta property="og:title" content="npsquared">
-<meta property="og:description" content="Connected devices, retro browser games and the home servers that run them.">
+<meta property="og:description" content="Privacy-first, self-hosted, local-first products, built the bootstrapped way.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -160,6 +160,14 @@ section{padding:clamp(56px,8vw,104px) 0}
 .vows b{display:block;font-family:Archivo,Inter,sans-serif;font-size:19px;line-height:1.2}
 .vows span{display:block;margin-top:6px;font-size:15px;color:#cfe3d4}
 
+/* how I build */
+.ways{background:var(--card);border-bottom:1px solid var(--line);padding:clamp(48px,7vw,88px) 0}
+.ways-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.way{border-top:3px solid var(--red);padding-top:18px}
+.way b{display:block;color:var(--red-ink);font-weight:400;font-size:14px;margin-bottom:10px}
+.way h3{font-size:22px}
+.way p{color:var(--mute);margin-top:10px}
+
 /* games band */
 .games{background:var(--shell);color:#e4ead6}
 .games .head p{color:#b4bba3}
@@ -217,13 +225,13 @@ footer a{font-weight:600}
   <div class="hero">
     <div class="wrap">
       <div>
-        <h1>Small, friendly things that blink, beep and talk to each other.</h1>
-        <p class="lead">I'm npsquared. I build connected gadgets on ESP32 boards, retro games you can play in a browser, and the home servers that keep it all running.</p>
+        <h1>Private by default. Self-hosted. Built to run close to home.</h1>
+        <p class="lead">I'm npsquared, and I build products with a focus on privacy, self-hosting and running locally, because I believe the future is local. Connected gadgets on ESP32 boards, browser games with no sign-up, and the home servers that keep it all running, all made the bootstrapped way: small, independent and self-funded.</p>
         <div class="btns">
           <a class="btn solid" href="#projects">See the projects</a>
           <a class="btn" href="#games">Play a game</a>
         </div>
-        <div class="tags"><span>ESP32 and Arduino</span><span>MQTT</span><span>HTML5 games</span><span>.NET</span><span>Self-hosting</span></div>
+        <div class="tags"><span>Privacy first</span><span>Self-hosted</span><span>Local-first</span><span>Bootstrapped</span><span>ESP32 and MQTT</span><span>HTML5 games</span><span>.NET</span></div>
       </div>
       <div class="device" aria-hidden="true">
         <div class="bezel">
@@ -235,6 +243,21 @@ footer a{font-weight:600}
       </div>
     </div>
   </div>
+
+  <section class="ways" id="approach" aria-labelledby="ways-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="ways-title">How I build</h2>
+        <p>Four ideas sit behind everything here, from a heart that beats across the world to a fox that teaches counting.</p>
+      </div>
+      <div class="ways-grid">
+        <div class="way"><b class="pix">01</b><h3>Privacy first</h3><p>Your data stays yours. No tracking, no selling and no sign-up walls where they aren't needed. Talisman's logins never leave the stick, and Thinking Fox keeps every child's progress on their own device.</p></div>
+        <div class="way"><b class="pix">02</b><h3>Self-hosted</h3><p>The servers behind these projects run on my own hardware at home, not rented from someone else's cloud. If I can run it myself, I do.</p></div>
+        <div class="way"><b class="pix">03</b><h3>The future is local</h3><p>Things should work on the device in front of you, quickly and without an account, with the network as a bonus rather than a requirement.</p></div>
+        <div class="way"><b class="pix">04</b><h3>Bootstrapped</h3><p>Self-funded and independent. Small tools built with care, shipped when they're ready, and answerable to the people who use them, not to investors.</p></div>
+      </div>
+    </div>
+  </section>
 
   <section id="projects">
     <div class="wrap">
@@ -431,7 +454,7 @@ footer a{font-weight:600}
 <footer>
   <div class="wrap">
     <a class="logo" href="#top"><i></i>np<sup>2</sup></a>
-    <span>Built by hand. Find everything on <a href="https://github.com/npsquared">GitHub</a>.</span>
+    <span>Built by hand, self-hosted and bootstrapped. Find everything on <a href="https://github.com/npsquared">GitHub</a>.</span>
     <span>&copy; <span id="yr">2026</span> npsquared</span>
   </div>
 </footer>
