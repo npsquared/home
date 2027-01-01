@@ -3,7 +3,9 @@
 Portfolio landing page for npsquared. Static files, no build step:
 
 - `index.html`: the whole page (styles and scripts inline)
-- `assets/heart-link.webp`: Heart Link screenshot (cropped from heart-link-esp32's preview.png)
+- `assets/heart-link.webp`: Heart Link screenshot for its project card (cropped from heart-link-esp32's preview.png)
+- `assets/heart-link-{wait,sent,arrive,retry,muted}.webp`: the five screens from heart-link-esp32's `heart_link_amoled/preview.png`, one each, for the Heart Link section's screen picker
+- `assets/heart-link-faces.webp`: all 18 heartfaces, from the frames that heart-link-esp32's `tools/preview/faces.sh` renders (the hearts only, no labels)
 - `assets/thinking-fox-*.webp`: Thinking Fox screenshots for its project card and its own section (`#thinking-fox`), taken from the live game on a 960x535 tablet screen
 - `CNAME`: custom domain for GitHub Pages
 - `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: the tab and home-screen icons (NP with a red superscript 2 on the olive LCD). They're drawn by `tools/make-icons.py`; to change them, edit the art in that script and run `python3 tools/make-icons.py home .` (needs Pillow).
@@ -13,6 +15,7 @@ Open `index.html` in a browser to preview.
 ## Editing projects
 
 Featured projects are the `<article class="card">` blocks in `index.html`.
+Heart Link has its own pink section, `<section class="hl" id="heart-link">`, between the projects and Thinking Fox: an article on how it works, gifting, privacy, heartfaces, battery and updates, with a specs card and a "Build your own" panel. Its facts come from heart-link-esp32's README and `docs/ARCHITECTURE.md`; keep them in step when the device changes. The project card's "Learn more" links to it, and the card has the same pink (`.card.pink`).
 Thinking Fox also has its own section, `<section class="tfox" id="thinking-fox">`, between the projects and the games; keep its room list and parents' notes in step with the game.
 The game cards and the homelab list are the `games` and `stack` arrays in the script at the bottom.
 
