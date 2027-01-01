@@ -15,7 +15,7 @@ Open `index.html` in a browser to preview.
 ## Editing projects
 
 Featured projects are the `<article class="card">` blocks in `index.html`.
-Heart Link has its own pink section, `<section class="hl" id="heart-link">`, between the projects and Thinking Fox: an article on how it works, gifting, privacy, heartfaces, battery and updates, with a specs card and a "Build your own" panel. Its facts come from heart-link-esp32's README and `docs/ARCHITECTURE.md`; keep them in step when the device changes. The project card's "Learn more" links to it, and the card has the same pink (`.card.pink`).
+Heart Link has its own pink section, `<section class="hl" id="heart-link">`, between the projects and Thinking Fox: an article on how it works, gifting, heartfaces and privacy, with a specs card and a "Build your own" panel. Its facts come from heart-link-esp32's README and `docs/ARCHITECTURE.md`; keep them in step when the device changes. The project card's "Learn more" links to it, and the card has the same pink (`.card.pink`).
 Thinking Fox also has its own section, `<section class="tfox" id="thinking-fox">`, between the projects and the games; keep its room list and parents' notes in step with the game.
 The game cards and the homelab list are the `games` and `stack` arrays in the script at the bottom.
 
