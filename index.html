@@ -101,7 +101,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .card.pink{--mute:light-dark(#6d4756,#d4b4c2);--line:light-dark(#f4cdda,#4b2437);background:light-dark(#fdeef3,#2f1522);border-color:var(--line)}
 .card.pink .links a{color:light-dark(#b0124d,#ff8fb6)}
 .card.pink a:focus-visible{outline-color:#d6245f}
-.card.gold{--mute:light-dark(#6b5328,#d8c39a);--line:light-dark(#efcd7c,#4d3a16);background:light-dark(#fce6b1,#30230c);border-color:var(--line)}
+.card.gold{color-scheme:light;color:var(--ink);--mute:light-dark(#6b5328,#d8c39a);--line:light-dark(#efcd7c,#4d3a16);background:light-dark(#fce6b1,#30230c);border-color:var(--line)}
 .card.gold .links a{color:light-dark(#8a5400,#f3c66d)}
 .card.gold a:focus-visible{outline-color:#8a5400}
 @media(max-width:860px){.big{grid-template-columns:minmax(0,1fr)}.half{grid-column:span 12}}
@@ -179,7 +179,8 @@ section{padding:clamp(56px,8vw,104px) 0}
 .hl-build li::before{content:counter(b,decimal-leading-zero);display:block;font:13px Silkscreen,monospace;color:#ffb3cc;margin-bottom:6px}
 
 /* Talisman */
-.tm{--t-bg:light-dark(#fce6b1,#241a07);--t-card:light-dark(#fff6dc,#30230c);--t-line:light-dark(#efcd7c,#4d3a16);
+/* Talisman keeps its yellow-orange in dark mode too: light-dark() inside resolves to the light side */
+.tm{color-scheme:light;color:var(--ink);--t-bg:light-dark(#fce6b1,#241a07);--t-card:light-dark(#fff6dc,#30230c);--t-line:light-dark(#efcd7c,#4d3a16);
   --t-acc:#e8b04b;--t-ink:light-dark(#8a5400,#f3c66d);--t-mute:light-dark(#6b5328,#d8c39a);
   background:var(--t-bg);border-top:1px solid var(--t-line);border-bottom:1px solid var(--t-line)}
 .tm-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
