@@ -6,6 +6,8 @@ Portfolio landing page for npsquared. Static files, no build step:
 - `assets/heart-link.webp`: Heart Link screenshot for its project card (cropped from heart-link-esp32's preview.png)
 - `assets/heart-link-{wait,sent,arrive,retry,muted}.webp`: the five screens from heart-link-esp32's `heart_link_amoled/preview.png`, one each, for the Heart Link section's screen picker
 - `assets/heart-link-faces.webp`: all 18 heartfaces, from the frames that heart-link-esp32's `tools/preview/faces.sh` renders (the hearts only, no labels)
+- `assets/talisman-{locked,ready,code,new-browser,type,hold}.webp`: the stick's six screens, cut from the live (undamaged) part of talisman's `docs/screens.png`, for the Talisman section's screen picker
+- `assets/talisman-app.webp`: the web app's login list, from the screenshot that talisman's `tests/web/e2e.mjs` takes (test data)
 - `assets/thinking-fox-*.webp`: Thinking Fox screenshots for its project card and its own section (`#thinking-fox`), taken from the live game on a 960x535 tablet screen
 - `CNAME`: custom domain for GitHub Pages
 - `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: the tab and home-screen icons (NP with a red superscript 2 on the olive LCD). They're drawn by `tools/make-icons.py`; to change them, edit the art in that script and run `python3 tools/make-icons.py home .` (needs Pillow).
@@ -16,6 +18,7 @@ Open `index.html` in a browser to preview.
 
 Featured projects are the `<article class="card">` blocks in `index.html`.
 Heart Link has its own pink section, `<section class="hl" id="heart-link">`, between the projects and Thinking Fox: an article on how it works, gifting, heartfaces and privacy, with a specs card and a "Build your own" panel. Its facts come from heart-link-esp32's README and `docs/ARCHITECTURE.md`; keep them in step when the device changes. The project card's "Learn more" links to it, and the card has the same pink (`.card.pink`).
+Talisman has its own yellow-orange section, `<section class="tm" id="talisman">`, after Heart Link, in the web app's gold (#e8b04b): how a login gets typed, an article on the vault, auto-type, 2FA codes and privacy, a specs card and a dark "Try the web app" panel. Its facts come from the (private) talisman repo's README and `docs/PROTOCOL.md`, so don't link to that repo; the public links are talisman.npsquared.online and talisman-web. The Talisman card's "Learn more" links to it, and the card has the same hue (`.card.gold`).
 Thinking Fox also has its own section, `<section class="tfox" id="thinking-fox">`, between the projects and the games; keep its room list and parents' notes in step with the game.
 The game cards and the homelab list are the `games` and `stack` arrays in the script at the bottom.
 
