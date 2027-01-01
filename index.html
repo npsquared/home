@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>npsquared</title>
-<meta name="claude:search" content="A personal portfolio landing page for npsquared, a maker of privacy-first, self-hosted, local-first and bootstrapped products: small hardware devices, browser games and self-hosted servers. A "How I build" strip explains those four ideas. Visitors browse project cards for Heart Link, Talisman, Thinking Fox, pocket LCD games and RythmiCore, read a featured section on Thinking Fox (a free early-math school adventure for ages 4 to 7, with screenshots and a parents' guide), and follow links to play or read more. It looks like an old pocket handheld with a dot-matrix LCD screen, in royal blue tones with a pale blue LCD and a red heart accent.">
+<meta name="claude:search" content="A personal portfolio landing page for npsquared, a maker of privacy-first, self-hosted, local-first and bootstrapped products: small hardware devices, browser games and self-hosted servers. A "How I build" strip explains those four ideas. Visitors browse project cards for Heart Link, Talisman, Thinking Fox, pocket LCD games and RythmiCore, read a pink featured article on Heart Link (how a heart travels between devices, gifting, privacy, heartfaces and specs) and a featured section on Thinking Fox (a free early-math school adventure for ages 4 to 7, with screenshots and a parents' guide), and follow links to play or read more. It looks like an old pocket handheld with a dot-matrix LCD screen, in royal blue tones with a pale blue LCD and a red heart accent.">
 <meta name="description" content="npsquared builds privacy-first, self-hosted, local-first products, the bootstrapped way: connected devices, browser games with no sign-up, and the home servers that run them.">
 <meta property="og:title" content="npsquared">
 <meta property="og:description" content="Privacy-first, self-hosted, local-first products, built the bootstrapped way.">
@@ -98,10 +98,82 @@ section{padding:clamp(56px,8vw,104px) 0}
 .big .art img{width:100%;height:auto;border-radius:6px}
 .big h3{font-size:30px}
 .half{grid-column:span 6}
+.card.pink{--mute:light-dark(#6d4756,#d4b4c2);--line:light-dark(#f4cdda,#4b2437);background:light-dark(#fdeef3,#2f1522);border-color:var(--line)}
+.card.pink .links a{color:light-dark(#b0124d,#ff8fb6)}
+.card.pink a:focus-visible{outline-color:#d6245f}
 @media(max-width:860px){.big{grid-template-columns:minmax(0,1fr)}.half{grid-column:span 12}}
 .art.talisman{background:#1c2230}
 .art.fox{background:#f6e7c8}
 .art.fox img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
+
+/* Heart Link */
+.hl{--h-bg:light-dark(#fdeef3,#230f19);--h-card:light-dark(#fff8fb,#2f1522);--h-line:light-dark(#f4cdda,#4b2437);
+  --h-acc:#d6245f;--h-ink:light-dark(#b0124d,#ff8fb6);--h-mute:light-dark(#6d4756,#d4b4c2);
+  background:var(--h-bg);border-top:1px solid var(--h-line);border-bottom:1px solid var(--h-line)}
+.hl-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:920px){.hl-top{grid-template-columns:minmax(0,1fr)}}
+.hl-eyebrow{font-size:13px;letter-spacing:.04em;color:var(--h-ink);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:14px}
+.hl-eyebrow b{background:var(--h-acc);color:#fff;font-weight:400;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.hl h2{font-size:clamp(38px,5.6vw,64px)}
+.hl-tagline{font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,26px);margin-top:10px;line-height:1.2}
+.hl-lead{color:var(--h-mute);font-size:17px;margin-top:18px;max-width:34em}
+.hl .btn.solid{background:var(--h-acc);color:#fff;border-color:var(--h-acc)}
+.hl .btn:not(.solid){color:var(--h-ink)}
+.hl .btn:hover{filter:brightness(1.06)}
+.hl a:focus-visible,.hl-thumbs button:focus-visible{outline:3px solid var(--h-acc);outline-offset:3px}
+.hl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none;font-size:14px}
+.hl-chips li{border:1px solid var(--h-line);background:var(--h-card);border-radius:999px;padding:4px 12px}
+.hl-figure{margin:0;max-width:420px;width:100%;justify-self:center}
+.hl-device{background:#1c0d15;border-radius:34px;padding:18px 16px 26px;max-width:340px;margin:0 auto;box-shadow:0 30px 60px -24px rgba(120,20,60,.5),inset 0 2px 0 rgba(255,255,255,.08)}
+.hl-device img{display:block;width:100%;height:auto;aspect-ratio:736/896;border-radius:14px;background:#000}
+.hl-thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.hl-thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#000;cursor:pointer;opacity:.7;transition:opacity .2s}
+.hl-thumbs button[aria-pressed=true]{border-color:var(--h-acc);opacity:1}
+.hl-thumbs button:hover{opacity:1}
+.hl-thumbs img{display:block;width:100%;height:auto;aspect-ratio:736/896}
+.hl-caption{font-size:14px;color:var(--h-mute);margin-top:10px;min-height:3.2em;text-align:center}
+.hl-how{margin-top:clamp(48px,7vw,80px)}
+.hl-how h3,.hl-prose h3{font-size:clamp(24px,2.6vw,30px)}
+.hl-how>p{color:var(--h-mute);font-size:17px;margin-top:10px;max-width:40em}
+.hl-steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;counter-reset:step}
+.hl-steps li{background:var(--h-card);border:1px solid var(--h-line);border-radius:18px;padding:20px;counter-increment:step}
+.hl-steps li::before{content:counter(step,decimal-leading-zero);display:block;font:14px Silkscreen,monospace;color:var(--h-ink);margin-bottom:10px}
+.hl-steps b{display:block;font-family:Archivo,Inter,sans-serif;font-size:19px;line-height:1.2}
+.hl-steps span{display:block;color:var(--h-mute);font-size:15px;margin-top:8px}
+.hl-article{margin-top:clamp(48px,7vw,80px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:start}
+@media(max-width:920px){.hl-article{grid-template-columns:minmax(0,1fr)}}
+.hl-prose{max-width:44em}
+.hl-prose h3{margin-top:44px}
+.hl-prose h3:first-child{margin-top:0}
+.hl-prose p{margin-top:14px;font-size:17px;line-height:1.7}
+.hl-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.hl-list li{position:relative;background:var(--h-card);border:1px solid var(--h-line);border-radius:14px;padding:14px 16px 14px 44px}
+.hl-list li::before{content:"";position:absolute;left:16px;top:21px;width:14px;height:12px;background:var(--h-acc);clip-path:polygon(50% 100%,0 40%,0 15%,20% 0,50% 18%,80% 0,100% 15%,100% 40%)}
+.hl-list b{display:block}
+.hl-list span{color:var(--h-mute);font-size:15.5px}
+.hl-faces{margin:20px 0 0}
+.hl-faces img{display:block;width:100%;height:auto;aspect-ratio:1800/400;border-radius:16px;background:#000}
+.hl-faces figcaption{font-size:14px;color:var(--h-mute);margin-top:8px}
+.hl-side{position:sticky;top:84px}
+@media(max-width:920px){.hl-side{position:static}}
+.hl-card{background:var(--h-card);border:1px solid var(--h-line);border-radius:18px;padding:24px}
+.hl-card h3{font-size:22px;margin-bottom:14px}
+.hl-spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:15px}
+.hl-spec dt{font-weight:600}
+.hl-spec dd{margin:0;color:var(--h-mute)}
+.hl-card p{color:var(--h-mute);font-size:15px}
+.hl-build{margin-top:clamp(44px,6vw,72px);background:#8c1340;color:#fff3f7;border-radius:24px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,48px);align-items:center;box-shadow:0 24px 50px -28px rgba(90,10,40,.7)}
+@media(max-width:920px){.hl-build{grid-template-columns:minmax(0,1fr)}}
+.hl-build h3{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.015em}
+.hl-build p{margin-top:12px;font-size:17px;color:#f6cfdc;max-width:26em}
+.hl-build .btns{margin-top:22px}
+.hl .hl-build .btn.solid{background:#fff3f7;color:#8c1340;border-color:#fff3f7}
+.hl .hl-build .btn:not(.solid){color:#fff3f7}
+.hl .hl-build a:focus-visible{outline-color:#ffd36b}
+.hl-build ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:b}
+@media(max-width:560px){.hl-build ol{grid-template-columns:minmax(0,1fr)}}
+.hl-build li{counter-increment:b;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px;font-size:15.5px}
+.hl-build li::before{content:counter(b,decimal-leading-zero);display:block;font:13px Silkscreen,monospace;color:#ffb3cc;margin-bottom:6px}
 
 /* Thinking Fox */
 .tfox{--f-bg:light-dark(#fbf1dc,#1d1810);--f-card:light-dark(#fffaf0,#282116);--f-line:light-dark(#efdcb8,#3d3222);
@@ -215,6 +287,7 @@ footer a{font-weight:600}
     <a class="logo" href="#top" aria-label="npsquared home"><i></i>np<sup>2</sup></a>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
+      <a class="opt" href="#heart-link">Heart Link</a>
       <a class="opt" href="#thinking-fox">Thinking Fox</a>
       <a href="#games">Games</a>
       <a class="opt" href="#lab">Homelab</a>
@@ -268,14 +341,14 @@ footer a{font-weight:600}
         <p>Things I've designed, built, coded and given to people. Most of them are open source.</p>
       </div>
       <div class="feat">
-        <article class="card big">
+        <article class="card big pink">
           <div class="art"><img src="assets/heart-link.webp" width="1200" height="493" alt="Three Heart Link screens: a red heart waiting to be tapped, a pink heart with floating hearts saying all 2 got it, and an XoXo message from Sam"></div>
           <div class="body">
             <div class="meta"><span>Hardware</span><span>ESP32-S3</span><span>MQTT</span></div>
             <h3>Heart Link</h3>
             <p>A "thinking of you" messenger for tiny touchscreen devices. Tap the heart on one, and every other device in its group beats, shows your name and plays a little music-box chime, wherever in the world it is.</p>
             <p>Runs on a 1.8" AMOLED ESP32-S3 board and my own encrypted MQTT broker. Groups are private, and devices can be gifted with a printed invite code and a QR setup screen.</p>
-            <div class="links"><a href="https://github.com/npsquared/heart-link-esp32">Read the code</a></div>
+            <div class="links"><a href="#heart-link">Learn more</a><a href="https://github.com/npsquared/heart-link-esp32">Read the code</a></div>
           </div>
         </article>
         <article class="card half">
@@ -326,6 +399,124 @@ footer a{font-weight:600}
             <div class="links"><a href="#lab">What's running</a></div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="hl" id="heart-link" aria-labelledby="hl-title">
+    <div class="wrap">
+      <div class="hl-top">
+        <div>
+          <p class="hl-eyebrow pix"><b>Open source</b> A gadget made to be given</p>
+          <h2 id="hl-title">Heart Link</h2>
+          <p class="hl-tagline">A tap here. A heartbeat there.</p>
+          <p class="hl-lead">Heart Link is a tiny touchscreen that does one thing well: it tells someone you're thinking of them. Tap the heart on yours, and every other Heart Link in your group beats, shows your name and plays a little music-box chime, whether it's across the room or across the world.</p>
+          <p class="hl-lead">There's no app to install, no account to make and no company in the middle. Each device is a palm-sized ESP32-S3 board with a 1.8" AMOLED screen, a speaker and a battery, and the hearts travel through a server I run at home.</p>
+          <div class="btns">
+            <a class="btn solid" href="#hl-how">How it works</a>
+            <a class="btn" href="https://github.com/npsquared/heart-link-esp32">Read the code</a>
+          </div>
+          <ul class="hl-chips" aria-label="At a glance">
+            <li>ESP32-S3</li><li>1.8" AMOLED touchscreen</li><li>Self-hosted</li><li>MIT licence</li>
+          </ul>
+        </div>
+        <figure class="hl-figure">
+          <div class="hl-device"><img id="hl-shot" src="assets/heart-link-wait.webp" width="736" height="896" alt="A red heart on a black screen, with Tap the heart to send underneath"></div>
+          <div class="hl-thumbs" role="group" aria-label="Heart Link screens">
+            <button type="button" aria-pressed="true" data-cap="Ready: tap the heart to send. The top line shows the Wi-Fi, who's nearby and the battery."><img src="assets/heart-link-wait.webp" width="736" height="896" loading="lazy" alt="Ready to send"></button>
+            <button type="button" aria-pressed="false" data-cap="Sent: your heart lights up with a ring and floating hearts, then says who got it."><img src="assets/heart-link-sent.webp" width="736" height="896" loading="lazy" alt="Just sent"></button>
+            <button type="button" aria-pressed="false" data-cap="A heart arrives: it beats for six seconds, with a message and who it's from."><img src="assets/heart-link-arrive.webp" width="736" height="896" loading="lazy" alt="A heart arriving"></button>
+            <button type="button" aria-pressed="false" data-cap="Nobody in reach: the screen says so, and you can try again."><img src="assets/heart-link-retry.webp" width="736" height="896" loading="lazy" alt="Not delivered"></button>
+            <button type="button" aria-pressed="false" data-cap="Press PWR to mute the chime. Hearts still arrive and beat, just quietly."><img src="assets/heart-link-muted.webp" width="736" height="896" loading="lazy" alt="Sound off"></button>
+          </div>
+          <figcaption class="hl-caption" id="hl-cap" aria-live="polite">Ready: tap the heart to send. The top line shows the Wi-Fi, who's nearby and the battery.</figcaption>
+        </figure>
+      </div>
+
+      <div class="hl-how" id="hl-how">
+        <h3>How a heart travels</h3>
+        <p>From your fingertip to every screen in the group, usually in well under a second.</p>
+        <ol class="hl-steps">
+          <li><b>You tap</b><span>Only touches on or near the heart count, so fingers holding the edges don't send one by mistake.</span></li>
+          <li><b>It's signed</b><span>The heart is signed with your group's secret key and numbered, so nobody can fake one or send an old one again.</span></li>
+          <li><b>It goes both ways</b><span>By direct radio to devices nearby, with no internet needed, and through my server to everyone else.</span></li>
+          <li><b>The others check it</b><span>Each device checks the signature, counts the heart once, whichever route was faster, and starts to beat.</span></li>
+          <li><b>You see who got it</b><span>Your screen says Delivered, All 3 got it, 2 of 3 got it or Not delivered. It keeps trying for up to 3 seconds.</span></li>
+        </ol>
+      </div>
+
+      <div class="hl-article">
+        <article class="hl-prose" aria-label="About Heart Link">
+          <h3>Made for one small feeling</h3>
+          <p>Messages, calls and video chats are great, but sometimes all you want to say is "thinking of you", without typing anything or expecting a reply. Heart Link is built around that one gesture. It sits on a desk or a bedside table, stays dark and quiet most of the time, and wakes up with a beating heart when someone you love taps theirs.</p>
+          <p>A group can be two people, a family, or friends spread over different countries. Groups are private to each other, a group can have any number of devices, and adding a new device never means touching the others.</p>
+
+          <h3>Near or far, the fastest route wins</h3>
+          <p>Devices reach each other two ways at the same time. When they're close, they talk directly over ESP-NOW radio, in Espressif's long-range mode, which reaches about two to two and a half times as far as ordinary Wi-Fi and needs no internet at all. At any distance, each device joins its Wi-Fi and sends the heart through an encrypted MQTT broker on my homelab server.</p>
+          <p>Every heart goes out on both routes, and each device counts it once, so whichever arrives first wins. The line at the top of the screen shows how you're connected: green <b>nearby</b> when another device is in radio range, blue <b>online</b> when it's reachable through the server, and grey <b>searching</b> otherwise. A device remembers up to six Wi-Fi networks and moves between them by itself, say from home to a phone's hotspot in the car to the office, without a restart.</p>
+
+          <h3>Made to be given</h3>
+          <p>Most Heart Links are gifts, so setting one up is designed for someone who has never seen a circuit board. I make an invite code for each device in the admin panel and print it on a card for the box. The new owner switches the device on, points their phone's camera at the QR code on its screen to join its setup Wi-Fi, picks their home network and types in the code. The device collects its name, group and keys from the server, and joins the group on its own.</p>
+          <p>Later on, holding the BOOT button for five seconds opens the Setup page again, for a new router, a phone hotspot, a new heartface or a new group. The device keeps its name, group and login.</p>
+
+          <h3>Eighteen heartfaces</h3>
+          <p>Everyone picks how their heart looks: the classic red heart, or one of 17 others, from Cutie, Lovestruck and Too cool to Starry night, Love bug, Angel, Santa hat and Pumpkin. When you send a heart, the others' hearts flip over to your face for four seconds, so they know it's you at a glance, then flip back to their own.</p>
+          <figure class="hl-faces">
+            <img src="assets/heart-link-faces.webp" width="1800" height="400" loading="lazy" alt="Eighteen heart designs: Classic, Cutie, Lovestruck, Cheeky, Too cool, Smooch, Cupid's arrow, Rainbow, Golden, Starry night, Love bug, Kitty, Angel, Little devil, Santa hat, Reindeer, Pumpkin and Frosty">
+            <figcaption>All 18 heartfaces, drawn by the device's own code.</figcaption>
+          </figure>
+
+          <h3>Private by design</h3>
+          <p>Heart Link follows the same rules as everything else here: no cloud service, no account and no tracking. The hearts pass through hardware I own, and the design keeps even that server from being a weak spot.</p>
+          <ul class="hl-list">
+            <li><b>Groups can't see each other</b><span>The server only lets a device into its own group, and it can only post as itself.</span></li>
+            <li><b>Every heart is signed</b><span>Each group has its own secret key. Every heart, by radio or over the internet, carries an HMAC-SHA256 signature and a counter, so hearts can't be faked or replayed.</span></li>
+            <li><b>Encrypted on the internet</b><span>Devices only talk to the server over TLS 1.2 or newer, and only trust my own certificate authority, so a fake server can't pass itself off as mine.</span></li>
+            <li><b>Nothing personal in the code</b><span>The same firmware goes on every device. Names, groups, keys and Wi-Fi networks live in each device's own memory.</span></li>
+            <li><b>Lost devices can be cut off</b><span>Removing a device in the admin panel deletes its login and disconnects it, and an unused invite card can be cancelled.</span></li>
+          </ul>
+
+          <h3>Kind to its battery and its screen</h3>
+          <p>The radio uses the most power, so on battery, while the device is connected to the server, it lets the radio doze between the router's beacons. Hearts still arrive straight away through the server. The processor runs at 160 MHz and rests between jobs, the screen sleeps when it turns off, and the audio chip only powers up while the chime plays.</p>
+          <p>An AMOLED screen can keep a faint ghost of a picture that stays put for hours, so Heart Link uses a black background, dims and then turns off when nothing's happening, and shifts everything by a pixel or two every minute. A motion sensor keeps the heart upright however you hold the device, swinging it round with a little jelly wobble.</p>
+
+          <h3>Updates from afar</h3>
+          <p>Devices in other people's homes can be updated without a USB cable. I send new firmware from the admin panel over the same encrypted connection the hearts use, and each device downloads it, checks it and restarts. If the new version can't reach the server within 10 minutes, or keeps crashing, the device goes back to the version it had, and the admin panel says so.</p>
+        </article>
+
+        <aside class="hl-side" aria-label="Heart Link details">
+          <div class="hl-card">
+            <h3>At a glance</h3>
+            <dl class="hl-spec">
+              <dt>Board</dt><dd>Waveshare ESP32-S3-Touch-AMOLED-1.8</dd>
+              <dt>Chip</dt><dd>ESP32-S3 with 16 MB flash and 8 MB PSRAM</dd>
+              <dt>Screen</dt><dd>1.8" AMOLED touchscreen, 368 &times; 448</dd>
+              <dt>Sound</dt><dd>Speaker with a C-E-G music-box chime</dd>
+              <dt>Power</dt><dd>USB-C, or a LiPo battery charged on the board</dd>
+              <dt>Motion</dt><dd>QMI8658 sensor keeps the heart upright</dd>
+              <dt>Links</dt><dd>ESP-NOW radio and MQTT over TLS, side by side</dd>
+              <dt>Server</dt><dd>Mosquitto on my homelab, with a browser admin panel</dd>
+              <dt>Firmware</dt><dd>One Arduino sketch for every device</dd>
+              <dt>Licence</dt><dd>MIT, open source</dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
+      <div class="hl-build">
+        <div>
+          <h3>Build your own</h3>
+          <p>Everything is on GitHub: the sketch, the server set-up and the admin panel, under the MIT licence.</p>
+          <div class="btns">
+            <a class="btn solid" href="https://github.com/npsquared/heart-link-esp32">Get the code</a>
+            <a class="btn" href="https://github.com/npsquared/heart-link-esp32/blob/main/docs/ARCHITECTURE.md">Read the system design</a>
+          </div>
+        </div>
+        <ol>
+          <li>Get an ESP32-S3-Touch-AMOLED-1.8 board for each person.</li>
+          <li>Set up the server and admin panel once, or use a hosted MQTT broker instead.</li>
+          <li>Upload the same sketch to every board from the Arduino IDE.</li>
+          <li>Put each device in a group over USB, or print it an invite card.</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -542,6 +733,13 @@ const shot=document.getElementById('fox-shot'), cap=document.getElementById('fox
 thumbs.forEach(t=>t.addEventListener('click',()=>{
   const im=t.querySelector('img'); shot.src=im.src; shot.alt=t.dataset.cap; cap.textContent=t.dataset.cap;
   thumbs.forEach(o=>o.setAttribute('aria-pressed',o===t));
+}));
+
+/* Heart Link screens */
+const hlShot=document.getElementById('hl-shot'), hlCap=document.getElementById('hl-cap'), hlThumbs=[...document.querySelectorAll('.hl-thumbs button')];
+hlThumbs.forEach(t=>t.addEventListener('click',()=>{
+  const im=t.querySelector('img'); hlShot.src=im.src; hlShot.alt=t.dataset.cap; hlCap.textContent=t.dataset.cap;
+  hlThumbs.forEach(o=>o.setAttribute('aria-pressed',o===t));
 }));
 
 /* homelab hub */
