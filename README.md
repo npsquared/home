@@ -6,7 +6,7 @@ Portfolio landing page for npsquared. Static files, no build step:
 - `assets/heart-link.webp`: Heart Link screenshot for its project card (cropped from heart-link-esp32's preview.png)
 - `assets/heart-link-{wait,sent,arrive,retry,muted}.webp`: the five screens from heart-link-esp32's `heart_link_amoled/preview.png`, one each, for the Heart Link section's screen picker
 - `assets/heart-link-faces.webp`: all 18 heartfaces, from the frames that heart-link-esp32's `tools/preview/faces.sh` renders (the hearts only, no labels)
-- `assets/talisman-{locked,ready,code,new-browser,type,hold}.webp`: the stick's six screens, cut from the live (undamaged) part of talisman's `docs/screens.png`, for the Talisman section's screen picker
+- `assets/talisman-{locked,ready,code,new-browser,type,hold}.webp`: the stick's six screens, rendered full width by talisman's `firmware/tools/preview/preview.sh` with `SAFE_X0=0` (no cracked-panel cut-off), at 2x, for the Talisman section's screen picker
 - `assets/talisman-app.webp`: the web app's login list, from the screenshot that talisman's `tests/web/e2e.mjs` takes (test data)
 - `assets/thinking-fox-*.webp`: Thinking Fox screenshots for its project card and its own section (`#thinking-fox`), taken from the live game on a 960x535 tablet screen
 - `CNAME`: custom domain for GitHub Pages

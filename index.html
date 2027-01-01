@@ -195,20 +195,21 @@ section{padding:clamp(56px,8vw,104px) 0}
 .tm a:focus-visible,.tm-thumbs button:focus-visible{outline:3px solid var(--t-ink);outline-offset:3px}
 .tm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none;font-size:14px}
 .tm-chips li{border:1px solid var(--t-line);background:var(--t-card);border-radius:999px;padding:4px 12px}
-.tm-figure{margin:0;max-width:460px;width:100%;justify-self:center}
-.tm-stick{display:flex;align-items:center}
-.tm-body{flex:1;display:flex;align-items:center;gap:14px;background:#14171f;border-radius:22px;padding:14px 14px 14px 22px;box-shadow:0 30px 60px -24px rgba(90,60,0,.55),inset 0 2px 0 rgba(255,255,255,.08)}
-.tm-body i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--t-acc);box-shadow:0 0 0 4px rgba(232,176,75,.25),0 0 12px rgba(232,176,75,.8)}
-.tm-body img{display:block;flex:1;min-width:0;width:100%;height:auto;aspect-ratio:282/258;border-radius:8px;background:#080c10}
-.tm-plug{flex:none;width:44px;height:96px;background:linear-gradient(90deg,#c4cad6,#a8b0bf);border-radius:0 6px 6px 0;position:relative}
-.tm-plug::before,.tm-plug::after{content:"";position:absolute;left:14px;width:12px;height:12px;background:#6f7788;border-radius:2px}
-.tm-plug::before{top:26px}.tm-plug::after{bottom:26px}
-.tm-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px;padding-right:44px}
-.tm-thumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#080c10;cursor:pointer;opacity:.7;transition:opacity .2s}
+.tm-figure{margin:0;max-width:400px;width:100%;justify-self:center}
+.tm-stick{display:flex;align-items:center;filter:drop-shadow(0 26px 30px rgba(90,60,0,.35))}
+.tm-body{position:relative;flex:1;min-width:0;background:#0b0d12;border-radius:12px;padding:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px #1f232c}
+.tm-body::before,.tm-body::after{content:"";position:absolute;right:14%;width:16px;height:4px;background:#2a2e38;border-radius:2px}
+.tm-body::before{top:-4px}.tm-body::after{bottom:-4px}
+.tm-body img{display:block;width:100%;height:auto;aspect-ratio:320/172;border-radius:5px;background:#080c10}
+.tm-plug{flex:none;width:26%;aspect-ratio:53/57;margin-left:-2px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#e3e7ee,#b9c0cc 45%,#a3abb9);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);position:relative}
+.tm-plug::before,.tm-plug::after{content:"";position:absolute;left:34%;width:24%;height:14%;background:#5d6575;border-radius:1px}
+.tm-plug::before{top:24%}.tm-plug::after{bottom:24%}
+.tm-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px;padding-right:26%}
+.tm-thumbs button{padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#080c10;cursor:pointer;opacity:.7;transition:opacity .2s}
 .tm-thumbs button[aria-pressed=true]{border-color:var(--t-ink);opacity:1}
 .tm-thumbs button:hover{opacity:1}
-.tm-thumbs img{display:block;width:100%;height:auto;aspect-ratio:282/258}
-.tm-caption{font-size:14px;color:var(--t-mute);margin-top:10px;min-height:3.2em;text-align:center;padding-right:44px}
+.tm-thumbs img{display:block;width:100%;height:auto;aspect-ratio:320/172}
+.tm-caption{font-size:14px;color:var(--t-mute);margin-top:10px;min-height:3.2em;text-align:center;padding-right:26%}
 .tm-how{margin-top:clamp(48px,7vw,80px)}
 .tm-how h3,.tm-prose h3{font-size:clamp(24px,2.6vw,30px)}
 .tm-how>p{color:var(--t-mute);font-size:17px;margin-top:10px;max-width:40em}
@@ -610,16 +611,16 @@ footer a{font-weight:600}
         </div>
         <figure class="tm-figure">
           <div class="tm-stick">
-            <div class="tm-body"><i aria-hidden="true"></i><img id="tm-shot" src="assets/talisman-ready.webp" width="282" height="258" alt="The stick's screen: an open green padlock, Ready, 42 logins"></div>
+            <div class="tm-body"><img id="tm-shot" src="assets/talisman-ready.webp" width="640" height="344" alt="The stick's screen: an open green padlock, Ready, 42 logins"></div>
             <div class="tm-plug" aria-hidden="true"></div>
           </div>
           <div class="tm-thumbs" role="group" aria-label="Talisman screens">
-            <button type="button" aria-pressed="false" data-cap="Locked: plugged in and waiting. Unlock it from the web app with your master password."><img src="assets/talisman-locked.webp" width="282" height="258" loading="lazy" alt="Locked"></button>
-            <button type="button" aria-pressed="true" data-cap="Ready: unlocked and connected. Press BOOT for 2FA codes, or hold it to lock."><img src="assets/talisman-ready.webp" width="282" height="258" loading="lazy" alt="Ready"></button>
-            <button type="button" aria-pressed="false" data-cap="2FA codes on the stick itself. Each press of BOOT shows the next one."><img src="assets/talisman-code.webp" width="282" height="258" loading="lazy" alt="A 2FA code"></button>
-            <button type="button" aria-pressed="false" data-cap="A new browser: check that the code matches the one on the page, then press BOOT."><img src="assets/talisman-new-browser.webp" width="282" height="258" loading="lazy" alt="A new browser"></button>
-            <button type="button" aria-pressed="false" data-cap="About to type a login into the field you clicked. Press BOOT to let it."><img src="assets/talisman-type.webp" width="282" height="258" loading="lazy" alt="Type a login"></button>
-            <button type="button" aria-pressed="false" data-cap="Keep holding BOOT for 3 seconds, and the stick locks."><img src="assets/talisman-hold.webp" width="282" height="258" loading="lazy" alt="Hold to lock"></button>
+            <button type="button" aria-pressed="false" data-cap="Locked: plugged in and waiting. Unlock it from the web app with your master password."><img src="assets/talisman-locked.webp" width="640" height="344" loading="lazy" alt="Locked"></button>
+            <button type="button" aria-pressed="true" data-cap="Ready: unlocked and connected. Press BOOT for 2FA codes, or hold it to lock."><img src="assets/talisman-ready.webp" width="640" height="344" loading="lazy" alt="Ready"></button>
+            <button type="button" aria-pressed="false" data-cap="2FA codes on the stick itself. Each press of BOOT shows the next one."><img src="assets/talisman-code.webp" width="640" height="344" loading="lazy" alt="A 2FA code"></button>
+            <button type="button" aria-pressed="false" data-cap="A new browser: check that the code matches the one on the page, then press BOOT."><img src="assets/talisman-new-browser.webp" width="640" height="344" loading="lazy" alt="A new browser"></button>
+            <button type="button" aria-pressed="false" data-cap="About to type a login into the field you clicked. Press BOOT to let it."><img src="assets/talisman-type.webp" width="640" height="344" loading="lazy" alt="Type a login"></button>
+            <button type="button" aria-pressed="false" data-cap="Keep holding BOOT for 3 seconds, and the stick locks."><img src="assets/talisman-hold.webp" width="640" height="344" loading="lazy" alt="Hold to lock"></button>
           </div>
           <figcaption class="tm-caption" id="tm-cap" aria-live="polite">Ready: unlocked and connected. Press BOOT for 2FA codes, or hold it to lock.</figcaption>
         </figure>
