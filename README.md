@@ -4,6 +4,7 @@ Portfolio landing page for npsquared. Static files, no build step:
 
 - `index.html`: the whole page (styles and scripts inline)
 - `assets/heart-link.webp`: Heart Link screenshot (cropped from heart-link-esp32's preview.png)
+- `assets/thinking-fox-*.webp`: Thinking Fox screenshots for its project card and its own section (`#thinking-fox`), taken from the live game on a 960x535 tablet screen
 - `CNAME`: custom domain for GitHub Pages
 - `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`: the tab and home-screen icons (NP with a red superscript 2 on the olive LCD). They're drawn by `tools/make-icons.py`; to change them, edit the art in that script and run `python3 tools/make-icons.py home .` (needs Pillow).
 
@@ -12,6 +13,7 @@ Open `index.html` in a browser to preview.
 ## Editing projects
 
 Featured projects are the `<article class="card">` blocks in `index.html`.
+Thinking Fox also has its own section, `<section class="tfox" id="thinking-fox">`, between the projects and the games; keep its room list and parents' notes in step with the game.
 The game cards and the homelab list are the `games` and `stack` arrays in the script at the bottom.
 
 ## Hosting on GitHub Pages (with DNS at Cloudflare)

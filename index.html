@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>npsquared</title>
-<meta name="claude:search" content="A personal portfolio landing page for npsquared, a maker of small hardware devices, retro browser games and self-hosted servers. Visitors browse project cards for Heart Link, Talisman, Thinking Fox, pocket LCD games and RythmiCore, and follow links to play or read more. It looks like an old pocket handheld with a dot-matrix LCD screen, in olive LCD tones with a red heart accent.">
+<meta name="claude:search" content="A personal portfolio landing page for npsquared, a maker of small hardware devices, retro browser games and self-hosted servers. Visitors browse project cards for Heart Link, Talisman, Thinking Fox, pocket LCD games and RythmiCore, read a featured section on Thinking Fox (a free early-math school adventure for ages 4 to 7, with screenshots and a parents' guide), and follow links to play or read more. It looks like an old pocket handheld with a dot-matrix LCD screen, in olive LCD tones with a red heart accent.">
 <meta name="description" content="npsquared builds small, friendly things: connected devices, retro browser games and the home servers that run them.">
 <meta property="og:title" content="npsquared">
 <meta property="og:description" content="Connected devices, retro browser games and the home servers that run them.">
@@ -98,7 +98,54 @@ section{padding:clamp(56px,8vw,104px) 0}
 .half{grid-column:span 6}
 @media(max-width:860px){.big{grid-template-columns:minmax(0,1fr)}.half{grid-column:span 12}}
 .art.talisman{background:#1c2230}
-.art.fox{background:#2f6b3a}
+.art.fox{background:#f6e7c8}
+.art.fox img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
+
+/* Thinking Fox */
+.tfox{--f-bg:light-dark(#fbf1dc,#1d1810);--f-card:light-dark(#fffaf0,#282116);--f-line:light-dark(#efdcb8,#3d3222);
+  --f-or:#e8731a;--f-or-ink:light-dark(#b24f08,#ffa25a);--f-mute:light-dark(#6a5a44,#c2b49c);
+  background:var(--f-bg);border-top:1px solid var(--f-line);border-bottom:1px solid var(--f-line)}
+.tfox .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:920px){.tfox .top{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font-size:13px;letter-spacing:.04em;color:var(--f-or-ink);display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.eyebrow b{background:var(--f-or);color:#1b1206;font-weight:400;padding:3px 10px;border-radius:999px}
+.tfox h2{font-size:clamp(38px,5.6vw,64px)}
+.tfox .tagline{font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,26px);margin-top:10px;line-height:1.2}
+.tfox .lead{color:var(--f-mute);font-size:17px;margin-top:18px;max-width:34em}
+.tfox .btn.solid{background:var(--f-or);color:#1b1206;border-color:var(--f-or)}
+.tfox .btn:not(.solid){color:var(--f-or-ink)}
+.tfox .btn:hover{filter:brightness(1.06)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none;font-size:14px}
+.chips li{border:1px solid var(--f-line);background:var(--f-card);border-radius:999px;padding:4px 12px}
+.tablet{background:#2b2118;border-radius:26px;padding:14px;box-shadow:0 30px 60px -24px rgba(60,30,0,.5),inset 0 2px 0 rgba(255,255,255,.08)}
+.tablet img{display:block;width:100%;height:auto;aspect-ratio:1280/713;border-radius:12px;background:#f6e7c8}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer;opacity:.7;transition:opacity .2s}
+.thumbs button[aria-pressed=true]{border-color:var(--f-or);opacity:1}
+.thumbs button:hover{opacity:1}
+.thumbs button:focus-visible,.tfox .btn:focus-visible{outline:3px solid var(--f-or);outline-offset:3px}
+.thumbs img{display:block;width:100%;height:auto;aspect-ratio:1280/713}
+.caption{font-size:14px;color:var(--f-mute);margin-top:10px;min-height:1.6em}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:clamp(44px,6vw,72px)}
+.perk{background:var(--f-card);border:1px solid var(--f-line);border-radius:18px;padding:22px}
+.perk svg{width:40px;height:40px;display:block;margin-bottom:14px;shape-rendering:crispEdges}
+.perk h3{font-size:19px}
+.perk p{color:var(--f-mute);margin-top:8px;font-size:15.5px}
+.rooms{margin-top:clamp(44px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.rooms{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--f-card);border:1px solid var(--f-line);border-radius:18px;padding:24px}
+.panel h3{font-size:22px;margin-bottom:14px}
+.room{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-top:1px dashed var(--f-line)}
+.room:first-of-type{border-top:0}
+.room i{width:14px;height:14px;margin-top:5px;border-radius:3px;background:#2bb24c}
+.room.later i{background:#c9a227}
+.room b{display:block}
+.room span{color:var(--f-mute);font-size:15px}
+.room b span{font-weight:400;font-size:14px}
+.panel ul{margin:0;padding-left:20px;color:var(--f-mute)}
+.panel li{margin-top:8px}
+.panel li b{color:var(--ink)}
+.panel .promise{margin-top:18px;padding:14px 16px;border-radius:12px;background:light-dark(#fdebd3,#33281a);font-size:15px}
 
 /* games band */
 .games{background:var(--shell);color:#e4ead6}
@@ -145,6 +192,7 @@ footer a{font-weight:600}
     <a class="logo" href="#top" aria-label="npsquared home"><i></i>np<sup>2</sup></a>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
+      <a class="opt" href="#thinking-fox">Thinking Fox</a>
       <a href="#games">Games</a>
       <a class="opt" href="#lab">Homelab</a>
       <a href="https://github.com/npsquared">GitHub</a>
@@ -211,12 +259,12 @@ footer a{font-weight:600}
           </div>
         </article>
         <article class="card half">
-          <div class="art fox"><canvas id="fox" width="320" height="160" aria-label="A pixel fox standing on a log bridge over a river"></canvas></div>
+          <div class="art fox"><img src="assets/thinking-fox-card.webp" width="800" height="400" loading="lazy" alt="The Thinking Fox title screen: Fip the fox in a school hallway under the words Thinking Fox, Maple Hollow School"></div>
           <div class="body">
-            <div class="meta"><span>Game</span><span>Kids, 5 and up</span><span>Pixel art</span></div>
+            <div class="meta"><span>Game</span><span>Ages 4 to 7</span><span>Early math</span></div>
             <h3>Thinking Fox</h3>
-            <p>A cosy pixel art adventure that teaches adding. Fip the fox mends river bridges with number logs so three lost friends can find their way back to camp, across seven levels that adapt to the child.</p>
-            <div class="links"><a href="https://npsquared.github.io/thinking-fox/">Play it</a><a href="https://github.com/npsquared/thinking-fox">Source</a></div>
+            <p>A cosy pixel art school adventure that makes early math feel like play. Fip the fox counts cubes, shares out snacks and cracks the 100th Day Mystery at Maple Hollow School.</p>
+            <div class="links"><a href="https://thinkingfox.npsquared.online/">Play it free</a><a href="#thinking-fox">Learn more</a></div>
           </div>
         </article>
         <article class="card half">
@@ -240,6 +288,92 @@ footer a{font-weight:600}
             <div class="links"><a href="#lab">What's running</a></div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tfox" id="thinking-fox" aria-labelledby="fox-title">
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <p class="eyebrow pix"><b>New</b> Free learning game</p>
+          <h2 id="fox-title">Thinking Fox</h2>
+          <p class="tagline">Math that feels like play, for ages 4 to 7.</p>
+          <p class="lead">It's the first day at Maple Hollow School, and something funny is going on. The block towers keep toppling overnight, and marbles keep vanishing from the class Counting Jar. Children join Fip the fox and a class of friendly animal classmates to solve the 100th Day Mystery, one room and one math puzzle at a time.</p>
+          <p class="lead">Kids count with linking cubes in the Block Corner, share out crackers and grapes at Snack Time, and earn gold stars and hidden stickers as they go. A warm storyteller reads every word aloud, so even children who can't read yet can play on their own.</p>
+          <div class="btns">
+            <a class="btn solid" href="https://thinkingfox.npsquared.online/">Play free in your browser</a>
+            <a class="btn" href="#fox-grownups">For parents</a>
+          </div>
+          <ul class="chips" aria-label="At a glance">
+            <li>Kindergarten to grade 2</li><li>Phone, tablet or computer</li><li>No sign-up, no ads</li>
+          </ul>
+        </div>
+        <figure style="margin:0">
+          <div class="tablet"><img id="fox-shot" src="assets/thinking-fox-blocks.webp" width="1280" height="713" alt="In the Block Corner, Fip builds a tower of cubes to match the number 3 on a rainbow rug"></div>
+          <div class="thumbs" role="group" aria-label="Screenshots">
+            <button type="button" aria-pressed="true" data-cap="Block Corner: build a tower to match the card, then ring the bell."><img src="assets/thinking-fox-blocks.webp" width="1280" height="713" loading="lazy" alt="Block Corner"></button>
+            <button type="button" aria-pressed="false" data-cap="Snack Time: six crackers, but Percy only needs five. Give away the extras!"><img src="assets/thinking-fox-snack.webp" width="1280" height="713" loading="lazy" alt="Snack Time"></button>
+            <button type="button" aria-pressed="false" data-cap="Every story page is read aloud, with a speaker button to hear it again."><img src="assets/thinking-fox-story.webp" width="1280" height="713" loading="lazy" alt="A story page"></button>
+            <button type="button" aria-pressed="false" data-cap="The school hallway: a door for every room, with more opening soon."><img src="assets/thinking-fox-hall.webp" width="1280" height="713" loading="lazy" alt="The school hallway"></button>
+          </div>
+          <figcaption class="caption" id="fox-cap" aria-live="polite">Block Corner: build a tower to match the card, then ring the bell.</figcaption>
+        </figure>
+      </div>
+
+      <div class="perks">
+        <div class="perk">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="3" y="0" width="4" height="3" fill="#e0162b"/><rect x="3" y="3.5" width="4" height="3" fill="#2f74b8"/><rect x="3" y="7" width="4" height="3" fill="#f2b51c"/><rect x="4.5" y="0" width="1" height="1" fill="#fff" opacity=".5"/></svg>
+          <h3>Math they can touch</h3>
+          <p>Every answer is built with things kids know from class: linking cubes, ten frames, snacks and a number line on the floor. It's never a quiz bolted onto a game.</p>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="0" y="2" width="4.5" height="7" fill="#e8731a"/><rect x="5.5" y="2" width="4.5" height="7" fill="#e8731a"/><rect x="1" y="3" width="3" height="5" fill="#fff4e6"/><rect x="6" y="3" width="3" height="5" fill="#fff4e6"/><rect x="4.5" y="1" width="1" height="8" fill="#8a4a16"/></svg>
+          <h3>A story worth finishing</h3>
+          <p>A gentle mystery with a kind teacher, Miss Toulouse, and a class full of friends. Each room brings a new clue, and it all builds to the big 100th day of school.</p>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="0" y="3.5" width="2.5" height="3" fill="#2f74b8"/><rect x="2.5" y="2" width="1.5" height="6" fill="#2f74b8"/><rect x="4" y="0.5" width="1.5" height="9" fill="#2f74b8"/><rect x="7" y="3" width="1" height="4" fill="#e8731a"/><rect x="8.8" y="1.5" width="1" height="7" fill="#e8731a"/></svg>
+          <h3>Every word read aloud</h3>
+          <p>A cheerful storyteller voices every line, and every question has a speaker button to hear it again. Little ones who are still learning to read never get stuck.</p>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1h3v1h2V1h3v1h1v3H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V2h1z" fill="#e0162b"/><rect x="2" y="2" width="1" height="1" fill="#fff" opacity=".6"/></svg>
+          <h3>Kind to small players</h3>
+          <p>No ticking timers. A wrong answer brings a gentle picture hint instead of a buzzer, and the numbers grow or shrink to match how each child is doing.</p>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="3" y="5" width="4" height="4" fill="#e8731a"/><rect x="2" y="6" width="6" height="2" fill="#e8731a"/><rect x="0.5" y="3" width="2" height="2" fill="#e8731a"/><rect x="3" y="1" width="2" height="2.5" fill="#e8731a"/><rect x="5.5" y="1" width="2" height="2.5" fill="#e8731a"/><rect x="7.5" y="3" width="2" height="2" fill="#e8731a"/></svg>
+          <h3>Made for little fingers</h3>
+          <p>Tap where Fip should go and Fip walks there. It plays right in the browser on phones, tablets and computers, with arrow keys too. Nothing to install.</p>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M4 0h2v3h4v2H9v1H8v4H7V9H6V8H4v1H3v1H2V6H1V5H0V3h4z" fill="#f2b51c"/><rect x="4" y="4" width="2" height="1" fill="#b8860b"/></svg>
+          <h3>Rewards from a real school day</h3>
+          <p>Up to three gold stars for every lesson, a sticker hidden in a wiggly backpack or lunch box, and coins to save up for the School Store.</p>
+        </div>
+      </div>
+
+      <div class="rooms" id="fox-grownups">
+        <div class="panel">
+          <h3>Around the school</h3>
+          <div class="room"><i title="Open now"></i><div><b>Block Corner <span>(open now)</span></b><span>Counting to 20 with linking cubes and ten frames, seven lessons from "Count the cubes" to "Count on".</span></div></div>
+          <div class="room"><i title="Open now"></i><div><b>Snack Time <span>(open now)</span></b><span>Taking away within 20 with crackers, grapes and cookies, and hopping back along the number line.</span></div></div>
+          <div class="room later"><i title="Coming soon"></i><div><b>Classroom <span>(coming soon)</span></b><span>Adding within 20 with number rods.</span></div></div>
+          <div class="room later"><i title="Coming soon"></i><div><b>Gym, School Store and Art Room <span>(coming soon)</span></b><span>Tens and ones, counting coins, and equal groups, leading up to the 100th day party.</span></div></div>
+          <div class="room later"><i title="Later"></i><div><b>Library <span>(later)</span></b><span>Reading, with a mystery of its own.</span></div></div>
+        </div>
+        <div class="panel">
+          <h3>For parents</h3>
+          <ul>
+            <li><b>A parents' corner behind a grown-up check.</b> See each child's stars, how many answers came on the first try, and which skills are still tricky.</li>
+            <li><b>Built on Ontario's math curriculum</b> for kindergarten, grade 1 and grade 2. Pick your child's grade and the game starts in the right place.</li>
+            <li><b>Ideas to try at home</b> for every room, so the learning carries on off screen.</li>
+            <li><b>A daily play limit</b> of 15, 20 or 30 minutes. When time is up, a bell rings for tidy-up time.</li>
+            <li><b>Up to four children</b> on one device, each with their own stars, stickers and coins.</li>
+          </ul>
+          <p class="promise"><b>Safe by design.</b> No sign-up, no account, no ads, no chat and no cookies. Names and progress stay in the browser on your device and are never sent anywhere.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -350,20 +484,12 @@ const anims = {
 };
 const previews = [...document.querySelectorAll('canvas[data-anim]')].map(cv=>({draw:lcd(cv,20,12), f:anims[cv.dataset.anim]}));
 
-/* Thinking Fox scene */
-function fox(){
-  const cv=document.getElementById('fox'), c=cv.getContext('2d'), p=8;
-  c.fillStyle='#3f8a48'; c.fillRect(0,0,320,160);
-  c.fillStyle='#2f74b8'; c.fillRect(120,0,80,160);
-  c.fillStyle='#5aa3e0'; for(let y=8;y<160;y+=32){c.fillRect(132,y,16,4);c.fillRect(168,y+16,20,4);}
-  const logs=[[112,72,96]]; c.fillStyle='#9b6232'; logs.forEach(([x,y,w])=>c.fillRect(x,y,w,16)); c.fillStyle='#c48649'; c.fillRect(112,72,96,4);
-  c.fillStyle='#fff'; c.font='12px Silkscreen, monospace'; c.fillText('3',132,86); c.fillText('+',156,86); c.fillText('5',180,86);
-  const f=['00100100','01111110','11111111','11011011','01111110','00111100','01111110','11000011'];
-  f.forEach((r,y)=>[...r].forEach((v,x)=>{ if(v==='1'){ c.fillStyle=(y===3&&(x===2||x===5))?'#1b1d16':(y>=5&&x>2&&x<5)?'#fff4e6':'#ee7a1f'; c.fillRect(60+x*p/2*1.5,64+y*p/2*1.5,6,6);} }));
-  c.fillStyle='#2a5f30'; [[20,20],[250,30],[270,110],[30,120],[90,20],[230,130]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,16,0,7);c.fill();});
-  c.fillStyle='#e0162b'; [[248,24],[30,114]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,3,0,7);c.fill();});
-}
-fox();
+/* Thinking Fox screenshots */
+const shot=document.getElementById('fox-shot'), cap=document.getElementById('fox-cap'), thumbs=[...document.querySelectorAll('.thumbs button')];
+thumbs.forEach(t=>t.addEventListener('click',()=>{
+  const im=t.querySelector('img'); shot.src=im.src; shot.alt=t.dataset.cap; cap.textContent=t.dataset.cap;
+  thumbs.forEach(o=>o.setAttribute('aria-pressed',o===t));
+}));
 
 /* homelab hub */
 const hub = document.getElementById('hub'), hc = hub.getContext('2d');
