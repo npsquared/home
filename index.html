@@ -145,7 +145,20 @@ section{padding:clamp(56px,8vw,104px) 0}
 .panel ul{margin:0;padding-left:20px;color:var(--f-mute)}
 .panel li{margin-top:8px}
 .panel li b{color:var(--ink)}
-.panel .promise{margin-top:18px;padding:14px 16px;border-radius:12px;background:light-dark(#fdebd3,#33281a);font-size:15px}
+.nosign{margin-top:14px;font-size:15px;font-weight:600;color:var(--f-or-ink)}
+.safe{margin-top:clamp(44px,6vw,72px);background:#1f4d3a;color:#f4f1e4;border-radius:24px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,48px);align-items:center;box-shadow:0 24px 50px -28px rgba(10,40,25,.7)}
+@media(max-width:920px){.safe{grid-template-columns:minmax(0,1fr)}}
+.safe .shield{width:56px;height:64px;display:block;margin-bottom:16px;shape-rendering:crispEdges}
+.safe h3{font-size:clamp(30px,3.6vw,42px);font-weight:800;letter-spacing:-.015em}
+.safe .sub{margin-top:12px;font-size:18px;color:#cfe3d4;max-width:22em}
+.safe .btn{margin-top:22px;background:#f4f1e4;color:#1f4d3a;border-color:#f4f1e4}
+.safe .btn:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
+.vows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+@media(max-width:560px){.vows{grid-template-columns:minmax(0,1fr)}}
+.vows li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.vows svg{width:34px;height:34px;shape-rendering:crispEdges}
+.vows b{display:block;font-family:Archivo,Inter,sans-serif;font-size:19px;line-height:1.2}
+.vows span{display:block;margin-top:6px;font-size:15px;color:#cfe3d4}
 
 /* games band */
 .games{background:var(--shell);color:#e4ead6}
@@ -261,9 +274,9 @@ footer a{font-weight:600}
         <article class="card half">
           <div class="art fox"><img src="assets/thinking-fox-card.webp" width="800" height="400" loading="lazy" alt="The Thinking Fox title screen: Fip the fox in a school hallway under the words Thinking Fox, Maple Hollow School"></div>
           <div class="body">
-            <div class="meta"><span>Game</span><span>Ages 4 to 7</span><span>Early math</span></div>
+            <div class="meta"><span>Game</span><span>Ages 4 to 7</span><span>Early math</span><span>No sign-up</span></div>
             <h3>Thinking Fox</h3>
-            <p>A cosy pixel art school adventure that makes early math feel like play. Fip the fox counts cubes, shares out snacks and cracks the 100th Day Mystery at Maple Hollow School.</p>
+            <p>A cosy pixel art school adventure that makes early math feel like play. Fip the fox counts cubes, shares out snacks and cracks the 100th Day Mystery at Maple Hollow School. No sign-up and nothing to install: just tap Play.</p>
             <div class="links"><a href="https://thinkingfox.npsquared.online/">Play it free</a><a href="#thinking-fox">Learn more</a></div>
           </div>
         </article>
@@ -305,8 +318,9 @@ footer a{font-weight:600}
             <a class="btn solid" href="https://thinkingfox.npsquared.online/">Play free in your browser</a>
             <a class="btn" href="#fox-grownups">For parents</a>
           </div>
+          <p class="nosign">No sign-up, no download. Just tap Play.</p>
           <ul class="chips" aria-label="At a glance">
-            <li>Kindergarten to grade 2</li><li>Phone, tablet or computer</li><li>No sign-up, no ads</li>
+            <li>Kindergarten to grade 2</li><li>Phone, tablet or computer</li><li>Free, with no ads</li>
           </ul>
         </div>
         <figure style="margin:0">
@@ -319,6 +333,21 @@ footer a{font-weight:600}
           </div>
           <figcaption class="caption" id="fox-cap" aria-live="polite">Block Corner: build a tower to match the card, then ring the bell.</figcaption>
         </figure>
+      </div>
+
+      <div class="safe" role="region" aria-labelledby="safe-title">
+        <div>
+          <svg class="shield" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 2h2V1h8v1h2v7h-1v2h-1v1h-1v1H9v1H8v1H6v-1H5v-1H4v-1H3v-1H2V9H1z" fill="#7fe0a8"/><path d="M3 7h1v1h1v1h1V8h1V7h1V6h1V5h1v1h1v1h-1v1H9v1H8v1H7v1H5v-1H4V9H3z" fill="#1f4d3a"/></svg>
+          <h3 id="safe-title">Safe by design</h3>
+          <p class="sub">Made for small children, so privacy comes first. No sign-up, no account, no ads, no chat and no cookies.</p>
+          <a class="btn" href="https://thinkingfox.npsquared.online/">Start playing now</a>
+        </div>
+        <ul class="vows">
+          <li><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="4" y="0" width="4" height="1" fill="#ffd36b"/><rect x="3" y="1" width="1" height="4" fill="#ffd36b"/><rect x="8" y="1" width="1" height="2" fill="#ffd36b"/><rect x="1" y="4" width="8" height="6" fill="#ffd36b"/><rect x="4" y="6" width="2" height="2" fill="#1f4d3a"/></svg><div><b>No sign-up, ever</b><span>No email, no password, no account to make. Tap Play and your child is in.</span></div></li>
+          <li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6 0h2L6 4h3L3 10l1-4H1l2-6z" fill="#ffd36b"/></svg><div><b>Quick to play</b><span>Opens right in the browser on a phone, tablet or computer. Nothing to download or install.</span></div></li>
+          <li><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="0" width="6" height="10" fill="#7fe0a8"/><rect x="3" y="1" width="4" height="7" fill="#1f4d3a"/><rect x="4" y="3" width="2" height="3" fill="#7fe0a8"/><rect x="4.5" y="8.5" width="1" height="1" fill="#1f4d3a"/></svg><div><b>Stays on your device</b><span>Names and progress are saved in your browser and are never sent anywhere.</span></div></li>
+          <li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 0h4v1h1v1h1v1h1v4H9v1H8v1H7v1H3V9H2V8H1V7H0V3h1V2h1V1h1z" fill="#ff6b6b"/><path d="M3 2h4v1h1v4H7v1H3V7H2V3h1z" fill="#1f4d3a"/><path d="M2 2h1v1h1v1h1v1h1v1h1v1h1v1H7V7H6V6H5V5H4V4H3V3H2z" fill="#ff6b6b"/></svg><div><b>No ads, no chat, no cookies</b><span>No strangers, nothing to buy with real money, and visits are counted without cookies.</span></div></li>
+        </ul>
       </div>
 
       <div class="perks">
@@ -372,7 +401,6 @@ footer a{font-weight:600}
             <li><b>A daily play limit</b> of 15, 20 or 30 minutes. When time is up, a bell rings for tidy-up time.</li>
             <li><b>Up to four children</b> on one device, each with their own stars, stickers and coins.</li>
           </ul>
-          <p class="promise"><b>Safe by design.</b> No sign-up, no account, no ads, no chat and no cookies. Names and progress stay in the browser on your device and are never sent anywhere.</p>
         </div>
       </div>
     </div>
