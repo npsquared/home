@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>npsquared</title>
-<meta name="claude:search" content="A personal portfolio landing page for npsquared, a maker of privacy-first, self-hosted, local-first and bootstrapped products: small hardware devices, browser games and self-hosted servers. A "How I build" strip explains those four ideas. Visitors browse project cards for Heart Link, Talisman, Thinking Fox, pocket LCD games and RythmiCore, read a pink featured article on Heart Link (how a heart travels between devices, gifting, privacy, heartfaces and specs) and a featured section on Thinking Fox (a free early-math school adventure for ages 4 to 7, with screenshots and a parents' guide), and follow links to play or read more. It looks like an old pocket handheld with a dot-matrix LCD screen, in royal blue tones with a pale blue LCD and a red heart accent.">
+<meta name="claude:search" content="A personal portfolio landing page for npsquared, a maker of privacy-first, self-hosted, local-first and bootstrapped products: small hardware devices, browser games and self-hosted servers. A "How I build" strip explains those four ideas. Visitors browse project cards for Heart Link, Talisman, Thinking Fox, pocket LCD games and RythmiCore, read a pink featured article on Heart Link (how a heart travels between devices, gifting, privacy, heartfaces and specs), a yellow-orange featured article on Talisman (the password stick: auto-type, 2FA codes, the encrypted link and specs) and a featured section on Thinking Fox (a free early-math school adventure for ages 4 to 7, with screenshots and a parents' guide), and follow links to play or read more. It looks like an old pocket handheld with a dot-matrix LCD screen, in royal blue tones with a pale blue LCD and a red heart accent.">
 <meta name="description" content="npsquared builds privacy-first, self-hosted, local-first products, the bootstrapped way: connected devices, browser games with no sign-up, and the home servers that run them.">
 <meta property="og:title" content="npsquared">
 <meta property="og:description" content="Privacy-first, self-hosted, local-first products, built the bootstrapped way.">
@@ -101,6 +101,9 @@ section{padding:clamp(56px,8vw,104px) 0}
 .card.pink{--mute:light-dark(#6d4756,#d4b4c2);--line:light-dark(#f4cdda,#4b2437);background:light-dark(#fdeef3,#2f1522);border-color:var(--line)}
 .card.pink .links a{color:light-dark(#b0124d,#ff8fb6)}
 .card.pink a:focus-visible{outline-color:#d6245f}
+.card.gold{--mute:light-dark(#6b5328,#d8c39a);--line:light-dark(#efcd7c,#4d3a16);background:light-dark(#fce6b1,#30230c);border-color:var(--line)}
+.card.gold .links a{color:light-dark(#8a5400,#f3c66d)}
+.card.gold a:focus-visible{outline-color:#8a5400}
 @media(max-width:860px){.big{grid-template-columns:minmax(0,1fr)}.half{grid-column:span 12}}
 .art.talisman{background:#1c2230}
 .art.fox{background:#f6e7c8}
@@ -174,6 +177,79 @@ section{padding:clamp(56px,8vw,104px) 0}
 @media(max-width:560px){.hl-build ol{grid-template-columns:minmax(0,1fr)}}
 .hl-build li{counter-increment:b;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px;font-size:15.5px}
 .hl-build li::before{content:counter(b,decimal-leading-zero);display:block;font:13px Silkscreen,monospace;color:#ffb3cc;margin-bottom:6px}
+
+/* Talisman */
+.tm{--t-bg:light-dark(#fce6b1,#241a07);--t-card:light-dark(#fff6dc,#30230c);--t-line:light-dark(#efcd7c,#4d3a16);
+  --t-acc:#e8b04b;--t-ink:light-dark(#8a5400,#f3c66d);--t-mute:light-dark(#6b5328,#d8c39a);
+  background:var(--t-bg);border-top:1px solid var(--t-line);border-bottom:1px solid var(--t-line)}
+.tm-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:920px){.tm-top{grid-template-columns:minmax(0,1fr)}}
+.tm-eyebrow{font-size:13px;letter-spacing:.04em;color:var(--t-ink);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:14px}
+.tm-eyebrow b{background:var(--t-acc);color:#17120a;font-weight:400;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tm h2{font-size:clamp(38px,5.6vw,64px)}
+.tm-tagline{font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,26px);margin-top:10px;line-height:1.2}
+.tm-lead{color:var(--t-mute);font-size:17px;margin-top:18px;max-width:34em}
+.tm .btn.solid{background:var(--t-acc);color:#17120a;border-color:var(--t-acc)}
+.tm .btn:not(.solid){color:var(--t-ink)}
+.tm .btn:hover{filter:brightness(1.06)}
+.tm a:focus-visible,.tm-thumbs button:focus-visible{outline:3px solid var(--t-ink);outline-offset:3px}
+.tm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none;font-size:14px}
+.tm-chips li{border:1px solid var(--t-line);background:var(--t-card);border-radius:999px;padding:4px 12px}
+.tm-figure{margin:0;max-width:460px;width:100%;justify-self:center}
+.tm-stick{display:flex;align-items:center}
+.tm-body{flex:1;display:flex;align-items:center;gap:14px;background:#14171f;border-radius:22px;padding:14px 14px 14px 22px;box-shadow:0 30px 60px -24px rgba(90,60,0,.55),inset 0 2px 0 rgba(255,255,255,.08)}
+.tm-body i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--t-acc);box-shadow:0 0 0 4px rgba(232,176,75,.25),0 0 12px rgba(232,176,75,.8)}
+.tm-body img{display:block;flex:1;min-width:0;width:100%;height:auto;aspect-ratio:282/258;border-radius:8px;background:#080c10}
+.tm-plug{flex:none;width:44px;height:96px;background:linear-gradient(90deg,#c4cad6,#a8b0bf);border-radius:0 6px 6px 0;position:relative}
+.tm-plug::before,.tm-plug::after{content:"";position:absolute;left:14px;width:12px;height:12px;background:#6f7788;border-radius:2px}
+.tm-plug::before{top:26px}.tm-plug::after{bottom:26px}
+.tm-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px;padding-right:44px}
+.tm-thumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#080c10;cursor:pointer;opacity:.7;transition:opacity .2s}
+.tm-thumbs button[aria-pressed=true]{border-color:var(--t-ink);opacity:1}
+.tm-thumbs button:hover{opacity:1}
+.tm-thumbs img{display:block;width:100%;height:auto;aspect-ratio:282/258}
+.tm-caption{font-size:14px;color:var(--t-mute);margin-top:10px;min-height:3.2em;text-align:center;padding-right:44px}
+.tm-how{margin-top:clamp(48px,7vw,80px)}
+.tm-how h3,.tm-prose h3{font-size:clamp(24px,2.6vw,30px)}
+.tm-how>p{color:var(--t-mute);font-size:17px;margin-top:10px;max-width:40em}
+.tm-steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;counter-reset:tstep}
+.tm-steps li{background:var(--t-card);border:1px solid var(--t-line);border-radius:18px;padding:20px;counter-increment:tstep}
+.tm-steps li::before{content:counter(tstep,decimal-leading-zero);display:block;font:14px Silkscreen,monospace;color:var(--t-ink);margin-bottom:10px}
+.tm-steps b{display:block;font-family:Archivo,Inter,sans-serif;font-size:19px;line-height:1.2}
+.tm-steps span{display:block;color:var(--t-mute);font-size:15px;margin-top:8px}
+.tm-article{margin-top:clamp(48px,7vw,80px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:start}
+@media(max-width:920px){.tm-article{grid-template-columns:minmax(0,1fr)}}
+.tm-prose{max-width:44em}
+.tm-prose h3{margin-top:44px}
+.tm-prose h3:first-child{margin-top:0}
+.tm-prose p{margin-top:14px;font-size:17px;line-height:1.7}
+.tm-app{margin:20px 0 0}
+.tm-app img{display:block;width:100%;height:auto;aspect-ratio:900/400;border-radius:16px;border:1px solid var(--t-line);background:#0a0c11}
+.tm-app figcaption{font-size:14px;color:var(--t-mute);margin-top:8px}
+.tm-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.tm-list li{position:relative;background:var(--t-card);border:1px solid var(--t-line);border-radius:14px;padding:14px 16px 14px 46px}
+.tm-list li::before{content:"";position:absolute;left:16px;top:18px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,var(--t-acc) 0 18%,transparent 19% 30%,var(--t-acc) 31% 60%,transparent 61% 69%,var(--t-acc) 70%)}
+.tm-list b{display:block}
+.tm-list span{color:var(--t-mute);font-size:15.5px}
+.tm-note{margin-top:16px;font-size:15px;color:var(--t-mute)}
+.tm-side{position:sticky;top:84px}
+@media(max-width:920px){.tm-side{position:static}}
+.tm-card{background:var(--t-card);border:1px solid var(--t-line);border-radius:18px;padding:24px}
+.tm-card h3{font-size:22px;margin-bottom:14px}
+.tm-spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:15px}
+.tm-spec dt{font-weight:600}
+.tm-spec dd{margin:0;color:var(--t-mute)}
+.tm-try{margin-top:clamp(44px,6vw,72px);background:#0f1219;color:#f0f2f6;border:1px solid #2c3240;border-radius:24px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,48px);align-items:center;box-shadow:0 24px 50px -28px rgba(60,40,0,.7)}
+@media(max-width:920px){.tm-try{grid-template-columns:minmax(0,1fr)}}
+.tm-try h3{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.015em}
+.tm-try p{margin-top:12px;font-size:17px;color:#a9b1c2;max-width:26em}
+.tm-try .btns{margin-top:22px}
+.tm .tm-try .btn:not(.solid){color:#f0f2f6}
+.tm .tm-try a:focus-visible{outline-color:var(--t-acc)}
+.tm-try ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:ttry}
+@media(max-width:560px){.tm-try ol{grid-template-columns:minmax(0,1fr)}}
+.tm-try li{counter-increment:ttry;background:#151922;border:1px solid #2c3240;border-radius:16px;padding:16px;font-size:15.5px}
+.tm-try li::before{content:counter(ttry,decimal-leading-zero);display:block;font:13px Silkscreen,monospace;color:var(--t-acc);margin-bottom:6px}
 
 /* Thinking Fox */
 .tfox{--f-bg:light-dark(#fbf1dc,#1d1810);--f-card:light-dark(#fffaf0,#282116);--f-line:light-dark(#efdcb8,#3d3222);
@@ -288,6 +364,7 @@ footer a{font-weight:600}
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
       <a class="opt" href="#heart-link">Heart Link</a>
+      <a class="opt" href="#talisman">Talisman</a>
       <a class="opt" href="#thinking-fox">Thinking Fox</a>
       <a href="#games">Games</a>
       <a class="opt" href="#lab">Homelab</a>
@@ -351,7 +428,7 @@ footer a{font-weight:600}
             <div class="links"><a href="#heart-link">Learn more</a><a href="https://github.com/npsquared/heart-link-esp32">Read the code</a></div>
           </div>
         </article>
-        <article class="card half">
+        <article class="card half gold">
           <div class="art talisman"><svg viewBox="0 0 320 160" width="100%" height="100%" role="img" aria-label="A small USB password stick with a glowing lock icon">
             <rect x="74" y="58" width="168" height="46" rx="14" fill="#e9ecf2"/>
             <rect x="242" y="68" width="34" height="26" rx="3" fill="#a8b0bf"/>
@@ -366,7 +443,7 @@ footer a{font-weight:600}
             <div class="meta"><span>Hardware</span><span>Web app</span><span>Security</span></div>
             <h3>Talisman</h3>
             <p>A hardware password manager on a stick. The web app talks to it over USB or Bluetooth through an end-to-end encrypted link, makes no network requests, and your logins never leave the stick.</p>
-            <div class="links"><a href="https://talisman.npsquared.online">Open the web app</a><a href="https://github.com/npsquared/talisman-web">Source</a></div>
+            <div class="links"><a href="#talisman">Learn more</a><a href="https://talisman.npsquared.online">Open the web app</a><a href="https://github.com/npsquared/talisman-web">Source</a></div>
           </div>
         </article>
         <article class="card half">
@@ -509,6 +586,119 @@ footer a{font-weight:600}
           <li>Set up the server and admin panel once, or use a hosted MQTT broker instead.</li>
           <li>Upload the same sketch to every board from the Arduino IDE.</li>
           <li>Put each device in a group over USB, or print it an invite card.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="tm" id="talisman" aria-labelledby="tm-title">
+    <div class="wrap">
+      <div class="tm-top">
+        <div>
+          <p class="tm-eyebrow pix"><b>Hardware</b> A password manager you can hold</p>
+          <h2 id="tm-title">Talisman</h2>
+          <p class="tm-tagline">Your passwords live on a stick, not in a cloud.</p>
+          <p class="tm-lead">Talisman is a small USB stick that keeps your logins and 2FA codes locked away on the stick itself. A web app in Chrome or Edge talks to it over USB or Bluetooth, through its own end-to-end encrypted link, so you can find a login, copy it, or have the stick type it for you.</p>
+          <p class="tm-lead">There's no account, no sync server and no subscription. The web app makes no network requests at all, and your logins never leave the stick.</p>
+          <div class="btns">
+            <a class="btn solid" href="https://talisman.npsquared.online">Open the web app</a>
+            <a class="btn" href="#tm-how">How it works</a>
+          </div>
+          <ul class="tm-chips" aria-label="At a glance">
+            <li>ESP32-S3 USB stick</li><li>USB and Bluetooth</li><li>Built-in 2FA codes</li><li>Works offline</li>
+          </ul>
+        </div>
+        <figure class="tm-figure">
+          <div class="tm-stick">
+            <div class="tm-body"><i aria-hidden="true"></i><img id="tm-shot" src="assets/talisman-ready.webp" width="282" height="258" alt="The stick's screen: an open green padlock, Ready, 42 logins"></div>
+            <div class="tm-plug" aria-hidden="true"></div>
+          </div>
+          <div class="tm-thumbs" role="group" aria-label="Talisman screens">
+            <button type="button" aria-pressed="false" data-cap="Locked: plugged in and waiting. Unlock it from the web app with your master password."><img src="assets/talisman-locked.webp" width="282" height="258" loading="lazy" alt="Locked"></button>
+            <button type="button" aria-pressed="true" data-cap="Ready: unlocked and connected. Press BOOT for 2FA codes, or hold it to lock."><img src="assets/talisman-ready.webp" width="282" height="258" loading="lazy" alt="Ready"></button>
+            <button type="button" aria-pressed="false" data-cap="2FA codes on the stick itself. Each press of BOOT shows the next one."><img src="assets/talisman-code.webp" width="282" height="258" loading="lazy" alt="A 2FA code"></button>
+            <button type="button" aria-pressed="false" data-cap="A new browser: check that the code matches the one on the page, then press BOOT."><img src="assets/talisman-new-browser.webp" width="282" height="258" loading="lazy" alt="A new browser"></button>
+            <button type="button" aria-pressed="false" data-cap="About to type a login into the field you clicked. Press BOOT to let it."><img src="assets/talisman-type.webp" width="282" height="258" loading="lazy" alt="Type a login"></button>
+            <button type="button" aria-pressed="false" data-cap="Keep holding BOOT for 3 seconds, and the stick locks."><img src="assets/talisman-hold.webp" width="282" height="258" loading="lazy" alt="Hold to lock"></button>
+          </div>
+          <figcaption class="tm-caption" id="tm-cap" aria-live="polite">Ready: unlocked and connected. Press BOOT for 2FA codes, or hold it to lock.</figcaption>
+        </figure>
+      </div>
+
+      <div class="tm-how" id="tm-how">
+        <h3>How a login gets typed</h3>
+        <p>From a locked stick to a filled-in password box, without the password ever passing through the computer's clipboard.</p>
+        <ol class="tm-steps">
+          <li><b>Plug it in</b><span>Plug Talisman into the computer you want to log in on. It shows up as a keyboard, so that computer needs no software.</span></li>
+          <li><b>Connect the web app</b><span>Connect by USB, or by Bluetooth from a laptop or an Android phone. The first time, check that both show the same 6-digit code and press BOOT.</span></li>
+          <li><b>Unlock</b><span>Type your master password. It opens the vault on the stick, and only for this browser.</span></li>
+          <li><b>Pick a login</b><span>Search your logins and choose Type: the username, the password, both, or a 2FA code.</span></li>
+          <li><b>It types for you</b><span>Click into the box and press BOOT. The stick types it in, like a keyboard would.</span></li>
+        </ol>
+      </div>
+
+      <div class="tm-article">
+        <article class="tm-prose" aria-label="About Talisman">
+          <h3>A vault you can hold</h3>
+          <p>Most password managers keep your vault on someone else's server and sync it everywhere. Talisman does the opposite. Up to 300 logins, each with a name, username, password, website and notes, are stored encrypted on the stick, and the stick is the only place they live. Take it out of the computer, and there's nothing left behind.</p>
+          <p>The web app is plain HTML, CSS and JavaScript with no build step and nothing to install. It only shows what you ask for, and its security rules stop it from talking to any server, so even the page can't leak your logins.</p>
+
+          <h3>It types for you, on any computer</h3>
+          <p>Talisman is also a USB keyboard. Pick a login in the web app, click into the login box, and the stick types the username, the password, or both with Tab and Enter in between. It works on any computer it's plugged into, even one where you'd rather not type your password, and you can drive it from your phone over Bluetooth.</p>
+          <p>By default the stick waits for a press of its BOOT button before it types anything, so a web page can never make it type on its own.</p>
+
+          <h3>2FA codes without your phone</h3>
+          <p>Talisman makes 2FA codes itself, the six-digit kind that change every 30 seconds. Paste a site's 2FA link or key into the web app once, and from then on press BOOT to see the codes on the stick's own screen, or have the stick type one. The 2FA keys never leave the stick, except into an encrypted backup after a BOOT press.</p>
+          <figure class="tm-app">
+            <img src="assets/talisman-app.webp" width="900" height="400" loading="lazy" alt="The Talisman web app, connected over USB: a search box, Add and Settings buttons, and three logins with Type, Code and Open buttons">
+            <figcaption>The web app, connected by USB, with three logins (test data).</figcaption>
+          </figure>
+
+          <h3>Private by design</h3>
+          <p>Talisman is built so that no single part has to be trusted: not the USB cable, not the Bluetooth radio, and not the computer in between.</p>
+          <ul class="tm-list">
+            <li><b>An end-to-end encrypted link</b><span>Every connection makes fresh P-256 keys and encrypts everything with AES-256-GCM. A new browser is only let in after you check that the stick and the page show the same 6-digit code, and the handshake is built so nobody in the middle can make those codes match.</span></li>
+            <li><b>The master password is always needed</b><span>It unlocks a random vault key (PBKDF2 with 100 000 rounds, then AES-256-GCM). The key is wiped from memory when the stick locks, by hand or after 10 minutes on its own.</span></li>
+            <li><b>Guessing gets slow</b><span>From the fifth wrong password in a row, the stick waits 30 seconds, doubling each time up to an hour, and unplugging it doesn't reset the count.</span></li>
+            <li><b>Hard to follow around</b><span>Over Bluetooth the stick is only visible for a couple of minutes at a time, with a plain name and a new random address each time. Bluetooth can also be turned off.</span></li>
+            <li><b>Nothing lingers</b><span>A copied password or 2FA code is wiped from the clipboard after 30 seconds, and backups are encrypted in the browser with a backup password of their own.</span></li>
+          </ul>
+          <p class="tm-note">The stick's flash isn't encrypted, so someone who steals it and has the tools could copy the encrypted vault and try passwords on it. A long master password keeps that slow enough not to matter.</p>
+        </article>
+
+        <aside class="tm-side" aria-label="Talisman details">
+          <div class="tm-card">
+            <h3>At a glance</h3>
+            <dl class="tm-spec">
+              <dt>Board</dt><dd>Waveshare ESP32-S3-LCD-1.47 USB stick</dd>
+              <dt>Chip</dt><dd>ESP32-S3 with 16 MB flash and 8 MB PSRAM</dd>
+              <dt>Screen</dt><dd>1.47" colour LCD, 172 &times; 320</dd>
+              <dt>Links</dt><dd>USB (WebUSB and keyboard) and Bluetooth LE</dd>
+              <dt>Holds</dt><dd>Up to 300 logins and 6 remembered browsers</dd>
+              <dt>2FA</dt><dd>Time-based codes (TOTP), 6 to 8 digits</dd>
+              <dt>Crypto</dt><dd>P-256, AES-256-GCM, PBKDF2-HMAC-SHA256</dd>
+              <dt>Web app</dt><dd>Chrome or Edge, on a computer or Android</dd>
+              <dt>Firmware</dt><dd>ESP-IDF, written in C</dd>
+              <dt>Next</dt><dd>Passkeys (FIDO2)</dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <div class="tm-try">
+        <div>
+          <h3>Try the web app</h3>
+          <p>It runs right in the browser at talisman.npsquared.online. You'll need a Talisman stick to connect to.</p>
+          <div class="btns">
+            <a class="btn solid" href="https://talisman.npsquared.online">Open the web app</a>
+            <a class="btn" href="https://github.com/npsquared/talisman-web">Web app source</a>
+          </div>
+        </div>
+        <ol>
+          <li>Open the web app in Chrome or Edge. Safari and Firefox can't talk to USB or Bluetooth devices.</li>
+          <li>Plug in the stick, or keep it close and press BOOT for Bluetooth.</li>
+          <li>Check the 6-digit code on both screens, press BOOT, and pick a master password.</li>
+          <li>Add your logins, and paste in any 2FA keys. Tick Remember this browser to skip the BOOT press next time.</li>
         </ol>
       </div>
     </div>
@@ -733,6 +923,13 @@ const hlShot=document.getElementById('hl-shot'), hlCap=document.getElementById('
 hlThumbs.forEach(t=>t.addEventListener('click',()=>{
   const im=t.querySelector('img'); hlShot.src=im.src; hlShot.alt=t.dataset.cap; hlCap.textContent=t.dataset.cap;
   hlThumbs.forEach(o=>o.setAttribute('aria-pressed',o===t));
+}));
+
+/* Talisman screens */
+const tmShot=document.getElementById('tm-shot'), tmCap=document.getElementById('tm-cap'), tmThumbs=[...document.querySelectorAll('.tm-thumbs button')];
+tmThumbs.forEach(t=>t.addEventListener('click',()=>{
+  const im=t.querySelector('img'); tmShot.src=im.src; tmShot.alt=t.dataset.cap; tmCap.textContent=t.dataset.cap;
+  tmThumbs.forEach(o=>o.setAttribute('aria-pressed',o===t));
 }));
 
 /* homelab hub */
